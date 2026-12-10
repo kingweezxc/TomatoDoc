@@ -1143,7 +1143,7 @@ function renderLibrary() {
     <div class="topbar"><h1>Disease guide</h1><span class="pill status-slot"></span></div>
     <p class="lead" style="margin:.4rem 0 0">The ${n} tomato leaf problems TomatoDoc can detect. Tap one to see its signs, causes and what to do.</p>
     <label class="search">${svg('search', 20)}<input id="libSearch" type="search" placeholder="Search by name or symptom" value="${esc(state.libQuery || '')}" aria-label="Search diseases" autocomplete="off"></label>
-    <div class="chips scroll">${f('all', 'All')}${f('fungus', 'Fungus')}${f('bacteria', 'Bacteria')}${f('virus', 'Virus')}${f('pest', 'Pest')}</div>
+    <div class="chips scroll">${f('all', 'All')}${f('fungus', 'Fungus &amp; mold')}${f('bacteria', 'Bacteria')}${f('virus', 'Virus')}${f('pest', 'Pest')}</div>
     <div id="libList">${libListHtml()}</div>`;
 }
 function renderGuide() {
