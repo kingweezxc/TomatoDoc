@@ -11,10 +11,14 @@
 <link rel="apple-touch-icon" href="/icons/pwa-192x192.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<script>try{var t=JSON.parse(localStorage.getItem('td_theme')||'"system"');if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <style>
 :root{
   --green:#2E7D32;--deep:#1B4D2B;--mint:#E6F2E4;--ground:#F5F8F3;--border:#D8E4D5;
   --ink:#17261C;--muted:#53665A;--tomato:#D93A25;
+  --surface:#FFFFFF;--line:#E3EAE0;--text2:#3B4F42;--accent:#1B5E20;--shadow:23,38,28;
+  --banner-bg:#FFF4D6;--banner-line:#F0D890;--banner-ink:#4F3300;
+  --hero-a:#E3F1E0;--hero-b:#F7FBF5;--hero-line:#D3E6CF;--overlay:rgba(245,248,243,.94);
   --high-bg:#D9F0DB;--high-ink:#1B5E20;
   --mid-bg:#FCEBC2;--mid-ink:#6B4300;
   --low-bg:#FBDAD4;--low-ink:#8C1F10;
@@ -22,12 +26,24 @@
   --head:'Bricolage Grotesque','Segoe UI Semibold','Trebuchet MS',system-ui,sans-serif;
   --body:'Figtree','Segoe UI',system-ui,-apple-system,Roboto,'Helvetica Neue',sans-serif;
 }
+html[data-theme="dark"]{color-scheme:dark;
+  --green:#3E9A45;--deep:#D3EBD5;--mint:#1F3426;--ground:#0F1712;--border:#2B3B31;
+  --ink:#E6EEE8;--muted:#9FB2A5;--surface:#18231C;--line:#26352C;--text2:#C3D3C8;--accent:#93D899;--shadow:0,0,0;
+  --high-bg:#1E3A25;--high-ink:#A5DDAB;--mid-bg:#3A2F14;--mid-ink:#F1CF83;--low-bg:#43201A;--low-ink:#F5A99B;
+  --banner-bg:#33290F;--banner-line:#5A4A1C;--banner-ink:#F1D48F;
+  --hero-a:#1C3324;--hero-b:#16211A;--hero-line:#29402F;--overlay:rgba(15,23,18,.94)}
+html[data-theme="dark"] .dimg,html[data-theme="dark"] .hero{background:color-mix(in srgb,var(--tone) 24%,#141D17);color:color-mix(in srgb,var(--tone) 35%,#fff)}
+html[data-theme="dark"] .dbody .tag,html[data-theme="dark"] .hero:not(:has(img)) .shade .tag{background:color-mix(in srgb,var(--tone) 32%,#141D17);color:color-mix(in srgb,var(--tone) 30%,#fff)}
+html[data-theme="dark"] .thumb{background:#0B110D}
+html[data-theme="dark"] .theme-btn{color:var(--accent)}
+.theme-btn{width:2.75rem;height:2.75rem;border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--deep);display:grid;place-items:center;padding:0;flex-shrink:0}
+.top-right{display:flex;align-items:center;gap:.5rem}
 *{box-sizing:border-box}
 html{font-size:100%}
 body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);font-size:1rem;line-height:1.45;-webkit-text-size-adjust:100%}
 h1,h2,h3{font-family:var(--head);color:var(--deep);margin:0;letter-spacing:-.01em}
 button{font-family:inherit;cursor:pointer}
-:focus-visible{outline:3px solid #1B5E20;outline-offset:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .app{max-width:30rem;margin:0 auto;min-height:100vh;min-height:100dvh;padding:calc(1.25rem + env(safe-area-inset-top)) 1.25rem 7.5rem}
 .view[hidden]{display:none}
 
@@ -37,31 +53,31 @@ button{font-family:inherit;cursor:pointer}
 .brand small{display:block;font-size:.8rem;color:var(--muted)}
 .vt{font-size:1.15rem}
 .spacer{width:2.75rem}
-.back{width:2.75rem;height:2.75rem;border-radius:50%;background:#fff;border:1px solid var(--border);color:var(--deep);display:grid;place-items:center;padding:0}
+.back{width:2.75rem;height:2.75rem;border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--deep);display:grid;place-items:center;padding:0}
 .pill{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem .85rem;border-radius:999px;font-size:.9rem;font-weight:600;white-space:nowrap}
 .pill.ok{background:var(--mint);color:var(--deep)}
 .pill.warn{background:var(--mid-bg);color:var(--mid-ink)}
 
 .welcome{display:flex;align-items:center;justify-content:space-between;margin:.6rem 0 .4rem}
 .hello{font-size:2.25rem;line-height:1.05;color:var(--green)}
-.welcome p{margin:.5rem 0 0;font-size:1.05rem;color:#3B4F42;max-width:12rem}
+.welcome p{margin:.5rem 0 0;font-size:1.05rem;color:var(--text2);max-width:12rem}
 .scan-btn{display:flex;align-items:center;gap:1.1rem;width:100%;padding:1.2rem 1.3rem;border:0;border-radius:1.75rem;background:var(--green);color:#fff;text-align:left;margin-bottom:.75rem}
-.scan-ic{width:4.2rem;height:4.2rem;border-radius:50%;background:#fff;color:var(--green);display:grid;place-items:center;flex-shrink:0}
+.scan-ic{width:4.2rem;height:4.2rem;border-radius:50%;background:#FFFFFF;color:var(--green);display:grid;place-items:center;flex-shrink:0}
 .scan-title{display:block;font-family:var(--head);font-weight:700;font-size:1.5rem;line-height:1.1}
-.scan-sub{display:block;font-size:.95rem;color:#E3F4E4;margin-top:.25rem}
+.scan-sub{display:block;font-size:.95rem;color:rgba(255,255,255,.85);margin-top:.25rem}
 
 .btn{display:flex;align-items:center;justify-content:center;gap:.6rem;width:100%;min-height:3.25rem;padding:0 1rem;border-radius:1rem;border:2px solid var(--green);font-weight:600;font-size:1.05rem;margin-bottom:.6rem;text-decoration:none}
 .btn-solid{background:var(--green);color:#fff}
-.btn-outline{background:#fff;color:#1B5E20}
+.btn-outline{background:var(--surface);color:var(--accent)}
 .btn:disabled{opacity:.6;cursor:default}
-.link{background:none;border:0;color:#1B5E20;font-weight:600;font-size:1rem;min-height:2.75rem;padding:0 .25rem}
+.link{background:none;border:0;color:var(--accent);font-weight:600;font-size:1rem;min-height:2.75rem;padding:0 .25rem}
 .link.danger{color:var(--low-ink)}
 .center{display:flex;justify-content:center}
 
 .section-head{display:flex;align-items:baseline;justify-content:space-between;margin:1.4rem 0 .6rem}
 .section-head h2{font-size:1.25rem}
 .sub-h{font-size:1.2rem;margin:1.2rem 0 .6rem}
-.item{display:flex;align-items:center;gap:.9rem;width:100%;min-height:4rem;padding:.6rem .85rem;margin-bottom:.6rem;background:#fff;border:1px solid var(--border);border-radius:1.1rem;text-align:left;color:inherit}
+.item{display:flex;align-items:center;gap:.9rem;width:100%;min-height:4rem;padding:.6rem .85rem;margin-bottom:.6rem;background:var(--surface);border:1px solid var(--border);border-radius:1.1rem;text-align:left;color:inherit}
 .thumb{width:3rem;height:3rem;border-radius:.75rem;object-fit:cover;background:#1B2A18;flex-shrink:0}
 .item-main{flex:1;min-width:0}
 .item-main b{display:block;font-size:1rem}
@@ -72,12 +88,12 @@ button{font-family:inherit;cursor:pointer}
 .chip-low{background:var(--low-bg);color:var(--low-ink)}
 .empty{color:var(--muted);margin:.5rem 0}
 
-.banner{display:block;width:100%;text-align:left;border:1px solid #F0D890;background:#FFF4D6;color:#4F3300;border-radius:1rem;padding:.8rem .9rem;font-size:.95rem;line-height:1.45;margin:.8rem 0}
+.banner{display:block;width:100%;text-align:left;border:1px solid var(--banner-line);background:var(--banner-bg);color:var(--banner-ink);border-radius:1rem;padding:.8rem .9rem;font-size:.95rem;line-height:1.45;margin:.8rem 0}
 .notice{border-radius:1rem;padding:.75rem .9rem;font-size:.95rem;line-height:1.45;margin:.8rem 0}
 .notice.low{background:var(--low-bg);color:var(--low-ink)}
 .notice.mid{background:var(--mid-bg);color:var(--mid-ink)}
 
-.card{background:#fff;border:1px solid var(--border);border-radius:1.25rem;padding:.95rem 1rem;margin-bottom:.75rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:1.25rem;padding:.95rem 1rem;margin-bottom:.75rem;box-shadow:0 1px 2px rgba(var(--shadow),.04)}
 .card h3{font-size:1.15rem;margin-bottom:.5rem}
 .card.mint{background:var(--mint);border-color:var(--mint)}
 .card p{margin:0}
@@ -87,7 +103,7 @@ button{font-family:inherit;cursor:pointer}
 .status.bad{background:var(--low-bg);color:var(--low-ink)}
 .status.ok{background:var(--high-bg);color:var(--high-ink)}
 .dname{font-size:2.2rem;line-height:1.05;margin:.6rem 0 0}
-.lead{margin:.5rem 0 .9rem;color:#3B4F42}
+.lead{margin:.5rem 0 .9rem;color:var(--text2)}
 .row{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
 .row strong{font-size:1rem}
 .meter{display:flex;gap:.25rem;margin-top:.7rem}
@@ -95,7 +111,7 @@ button{font-family:inherit;cursor:pointer}
 .meter i.on{background:var(--green)}
 .small{font-size:.9rem;color:var(--muted);margin-top:.6rem}
 .pills{display:flex;gap:.6rem;margin:.75rem 0}
-.pill-info{flex:1;display:flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--border);border-radius:1rem;padding:.65rem .75rem;font-size:.9rem;font-weight:600;color:var(--deep)}
+.pill-info{flex:1;display:flex;align-items:center;gap:.5rem;background:var(--surface);border:1px solid var(--border);border-radius:1rem;padding:.65rem .75rem;font-size:.9rem;font-weight:600;color:var(--deep)}
 ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
 ol.steps li{display:flex;gap:.75rem;align-items:flex-start}
 ol.steps .n{width:1.75rem;height:1.75rem;border-radius:50%;background:var(--green);color:#fff;font-weight:600;font-size:.9rem;display:grid;place-items:center;flex-shrink:0}
@@ -108,43 +124,106 @@ ul.dots li:before{content:'';width:.5rem;height:.5rem;border-radius:50%;backgrou
 .dhead h2{font-size:1.6rem;line-height:1.1}
 
 .chips{display:flex;gap:.5rem;margin:.75rem 0}
-.fchip{min-height:2.75rem;padding:0 1.1rem;border-radius:999px;border:2px solid var(--green);background:transparent;color:#1B5E20;font-weight:600;font-size:.95rem}
+.fchip{min-height:2.75rem;padding:0 1.1rem;border-radius:999px;border:2px solid var(--green);background:transparent;color:var(--accent);font-weight:600;font-size:.95rem}
 .fchip[aria-pressed="true"]{background:var(--green);color:#fff}
-.seg{display:flex;gap:.25rem;background:#fff;border:1px solid var(--border);border-radius:1rem;padding:.25rem}
-.seg button{flex:1;min-height:2.75rem;border:0;border-radius:.75rem;background:transparent;color:#1B5E20;font-weight:600;font-size:1rem}
+.seg{display:flex;gap:.25rem;background:var(--surface);border:1px solid var(--border);border-radius:1rem;padding:.25rem}
+.seg button{flex:1;min-height:2.75rem;border:0;border-radius:.75rem;background:transparent;color:var(--accent);font-weight:600;font-size:1rem}
 .seg button[aria-pressed="true"]{background:var(--green);color:#fff}
 .set-h{font-size:1.1rem;margin:1.2rem 0 .5rem}
 .setting{display:flex;align-items:center;gap:.8rem;padding:.75rem 0}
-.setting+.setting{border-top:1px solid #E3EAE0}
+.setting+.setting{border-top:1px solid var(--line)}
 .setting>div{flex:1;min-width:0}
 .setting b{display:block}
 .setting small{display:block;color:var(--muted);font-size:.9rem;line-height:1.4}
 .switch{width:3.25rem;height:2rem;border-radius:1rem;border:2px solid var(--muted);background:transparent;position:relative;flex-shrink:0;padding:0}
 .switch span{position:absolute;top:.2rem;left:.2rem;width:1.35rem;height:1.35rem;border-radius:50%;background:var(--muted);transition:left .15s}
 .switch[aria-checked="true"]{background:var(--green);border-color:var(--green)}
-.switch[aria-checked="true"] span{left:1.35rem;background:#fff}
+.switch[aria-checked="true"] span{left:1.35rem;background:#FFFFFF}
 .rowlink{display:flex;align-items:center;gap:.75rem;width:100%;min-height:3.5rem;background:none;border:0;font-size:1rem;font-weight:600;text-align:left;color:inherit}
-.rowlink+.rowlink{border-top:1px solid #E3EAE0}
+.rowlink+.rowlink{border-top:1px solid var(--line)}
 .rowlink.danger{color:var(--low-ink)}
 .rowlink span{flex:1}
 details.about summary{min-height:3.25rem;display:flex;align-items:center;font-weight:600;cursor:pointer}
-details.about+details.about{border-top:1px solid #E3EAE0}
-details.about p{margin:.1rem 0 .8rem;color:#3B4F42}
+details.about+details.about{border-top:1px solid var(--line)}
+details.about p{margin:.1rem 0 .8rem;color:var(--text2)}
 .version{text-align:center;color:var(--muted);font-size:.9rem;margin:1.2rem 0 0}
 
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid var(--border)}
-.nav-inner{max-width:30rem;margin:0 auto;display:flex;justify-content:space-around;padding:.5rem 1.5rem calc(.6rem + env(safe-area-inset-bottom))}
-.nav button{display:flex;flex-direction:column;align-items:center;gap:.25rem;min-width:4.75rem;min-height:3.25rem;padding:.5rem .6rem;border:0;border-radius:1rem;background:transparent;color:var(--muted);font-size:.78rem;font-weight:600}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--border)}
+.nav-inner{max-width:30rem;margin:0 auto;display:flex;justify-content:space-around;padding:.5rem .6rem calc(.6rem + env(safe-area-inset-bottom))}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:.25rem;min-width:4.3rem;min-height:3.25rem;padding:.5rem .5rem;border:0;border-radius:1rem;background:transparent;color:var(--muted);font-size:.78rem;font-weight:600}
 .nav button.active{background:var(--mint);color:var(--deep)}
 
-.overlay{position:fixed;inset:0;background:rgba(245,248,243,.94);z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;font-weight:600;color:var(--deep);padding:2rem;text-align:center}
+/* Home polish */
+.hero-card{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:.8rem 0 1rem;padding:1.1rem 1rem 1.1rem 1.25rem;border-radius:1.75rem;background:linear-gradient(135deg,var(--hero-a) 0%,var(--hero-b) 70%);border:1px solid var(--hero-line)}
+.hero-card .eyebrow{margin:0;font-size:.85rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--green)}
+.hero-card h1{font-size:1.75rem;line-height:1.1;margin:.3rem 0 0}
+.hero-card p.sub{margin:.45rem 0 0;font-size:.98rem;color:var(--text2);max-width:13.5rem}
+.hero-card svg{flex-shrink:0}
+.actions{display:grid;grid-template-columns:1fr;gap:.6rem;margin-bottom:.2rem}
+.scan-btn{box-shadow:0 8px 20px rgba(46,125,50,.28)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin:1rem 0 .2rem}
+.stat{font:inherit;text-align:left;color:inherit;background:var(--surface);border:1px solid var(--border);border-radius:1.1rem;padding:.75rem .8rem;box-shadow:0 1px 2px rgba(var(--shadow),.04)}
+.stat b{display:block;font-family:var(--head);font-size:1.6rem;line-height:1;color:var(--deep)}
+.stat span{display:block;margin-top:.3rem;font-size:.8rem;color:var(--muted);font-weight:600}
+.stat.bad b{color:var(--low-ink)}
+.stat.good b{color:var(--high-ink)}
+.tips{margin-top:1rem}
+.tips summary{list-style:none;display:flex;align-items:center;gap:.6rem;font-weight:700;color:var(--deep);cursor:pointer;min-height:2.5rem}
+.tips summary::-webkit-details-marker{display:none}
+.tips summary .chev{margin-left:auto;transition:transform .2s;color:var(--muted)}
+.tips[open] summary .chev{transform:rotate(90deg)}
+.tipgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.6rem}
+.tip{text-align:center;font-size:.82rem;line-height:1.3;color:var(--text2)}
+.tip i{display:grid;place-items:center;width:2.6rem;height:2.6rem;margin:0 auto .4rem;border-radius:50%;background:var(--mint);color:var(--green)}
+.empty-box{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.5rem;padding:1.4rem 1rem;border:1.5px dashed var(--border);border-radius:1.25rem;color:var(--muted);background:var(--surface)}
+.empty-box i{display:grid;place-items:center;width:3rem;height:3rem;border-radius:50%;background:var(--mint);color:var(--green)}
+.day-h{font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:1rem 0 .5rem}
+.item{box-shadow:0 1px 2px rgba(var(--shadow),.04)}
+.nav{box-shadow:0 -4px 16px rgba(var(--shadow),.06)}
+
+/* Disease guide */
+.search{display:flex;align-items:center;gap:.6rem;background:var(--surface);border:1px solid var(--border);border-radius:1rem;padding:0 .9rem;min-height:3.1rem;margin:.9rem 0 .2rem;color:var(--muted)}
+.search:focus-within{border-color:var(--green);box-shadow:0 0 0 3px rgba(46,125,50,.15)}
+.search input{flex:1;border:0;outline:0;font:inherit;font-size:1rem;background:transparent;color:var(--ink);min-width:0;min-height:2.9rem}
+.chips.scroll{overflow-x:auto;scrollbar-width:none;margin:.6rem -1.25rem .9rem;padding:0 1.25rem}
+.chips.scroll::-webkit-scrollbar{display:none}
+.fchip{flex-shrink:0}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.dcard{display:flex;flex-direction:column;text-align:left;padding:0;border:1px solid var(--border);border-radius:1.25rem;background:var(--surface);overflow:hidden;color:inherit;box-shadow:0 2px 6px rgba(var(--shadow),.06);transition:transform .15s,box-shadow .15s}
+.dcard:hover{box-shadow:0 6px 16px rgba(var(--shadow),.10)}
+.dcard:active{transform:scale(.98)}
+.dimg{position:relative;aspect-ratio:4/3;background:var(--tint);display:grid;place-items:center;color:var(--tone);overflow:hidden}
+.dimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dbody{padding:.65rem .75rem .8rem;display:flex;flex-direction:column;gap:.3rem;flex:1}
+.dbody b{font-family:var(--head);font-size:1.02rem;line-height:1.2;color:var(--deep)}
+.dbody small{color:var(--muted);font-size:.82rem;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tag{align-self:flex-start;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:.2rem .55rem;border-radius:999px;background:var(--tint);color:var(--tone)}
+.hscroll{display:grid;grid-auto-flow:column;grid-auto-columns:9.75rem;gap:.75rem;overflow-x:auto;margin:0 -1.25rem;padding:.1rem 1.25rem .5rem;scrollbar-width:none;scroll-snap-type:x mandatory}
+.hscroll::-webkit-scrollbar{display:none}
+.hscroll .dcard{scroll-snap-align:start}
+.hero{position:relative;height:14.5rem;border-radius:1.5rem;overflow:hidden;background:var(--tint);margin:.75rem 0 .9rem;display:grid;place-items:center;color:var(--tone)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .shade{position:absolute;left:0;right:0;bottom:0;padding:3rem 1rem 1rem;background:linear-gradient(rgba(10,25,15,0),rgba(10,25,15,.8));display:flex;flex-direction:column;gap:.4rem}
+.hero .shade h2{color:#fff;font-size:1.9rem;line-height:1.05}
+.hero .shade .tag{background:rgba(255,255,255,.94)}
+.hero:not(:has(img)) .shade{background:none}
+.hero:not(:has(img)) .shade h2{color:var(--deep)}
+.hero:not(:has(img)) .shade .tag{background:var(--surface)}
+.hero .credit{position:absolute;top:.65rem;right:.65rem;font-size:.72rem;font-weight:600;background:rgba(0,0,0,.5);color:#fff;padding:.2rem .5rem;border-radius:.5rem}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:0 0 .75rem}
+.fact{background:var(--surface);border:1px solid var(--border);border-radius:1rem;padding:.6rem .65rem}
+.fact span{display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:700}
+.fact b{display:block;font-size:.86rem;line-height:1.25;margin-top:.2rem;color:var(--deep);font-weight:600}
+.card h3 .ic{vertical-align:-4px;margin-right:.35rem;color:var(--green)}
+
+.overlay{position:fixed;inset:0;background:var(--overlay);z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;font-weight:600;color:var(--deep);padding:2rem;text-align:center}
 .overlay[hidden]{display:none}
 .spinner{width:2.2rem;height:2.2rem;border:.3rem solid var(--border);border-top-color:var(--green);border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.spinner{animation-duration:3s}}
-.toast{position:fixed;left:50%;transform:translate(-50%,1rem);bottom:calc(6.2rem + env(safe-area-inset-bottom));width:max-content;max-width:min(26rem,calc(100% - 2rem));background:var(--deep);color:#fff;padding:.8rem 1rem;border-radius:1rem;font-size:.95rem;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60}
+.toast{position:fixed;left:50%;transform:translate(-50%,1rem);bottom:calc(6.2rem + env(safe-area-inset-bottom));width:max-content;max-width:min(26rem,calc(100% - 2rem));background:#1B4D2B;color:#fff;padding:.8rem 1rem;border-radius:1rem;font-size:.95rem;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-.toast.err{background:var(--low-ink)}
+.toast.err{background:#8C1F10}
 </style>
 </head>
 <body>
@@ -152,6 +231,8 @@ details.about p{margin:.1rem 0 .8rem;color:#3B4F42}
   <section id="view-home" class="view"></section>
   <section id="view-result" class="view" hidden></section>
   <section id="view-details" class="view" hidden></section>
+  <section id="view-library" class="view" hidden></section>
+  <section id="view-guide" class="view" hidden></section>
   <section id="view-history" class="view" hidden></section>
   <section id="view-settings" class="view" hidden></section>
 </div>
@@ -172,7 +253,7 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
 };
-const settings = { textSize: store.get('td_textSize', 'normal'), autoSync: store.get('td_autoSync', true) };
+const settings = { textSize: store.get('td_textSize', 'normal'), autoSync: store.get('td_autoSync', true), theme: store.get('td_theme', 'system') };
 const TEXT_SIZES = { normal: '100%', large: '112.5%', larger: '125%' };
 const MAX_HISTORY = 50;
 
@@ -200,7 +281,20 @@ const I = {
   help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 1 1 3.6 2.4c-.7.4-1.1.9-1.1 1.7"/><circle cx="12" cy="17" r=".8"/>',
   lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
   download: '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',
-  refresh: '<path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/>'
+  refresh: '<path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/>',
+  book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M8 7h8"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/>',
+  leaf: '<path d="M5 20c-.5-9 5-15 15-16 .5 10-6 16-15 16z"/><path d="M5 20l9-9"/>',
+  bacteria: '<rect x="4" y="8" width="16" height="8" rx="4"/><path d="M1.5 10l2.5 1M1.5 14l2.5-1M22.5 10L20 11M22.5 14L20 13"/><circle cx="9" cy="12" r=".8"/><circle cx="14" cy="12" r=".8"/>',
+  virus: '<circle cx="12" cy="12" r="5"/><path d="M12 2.5V7M12 17v4.5M2.5 12H7M17 12h4.5M5.3 5.3l3.2 3.2M15.5 15.5l3.2 3.2M5.3 18.7l3.2-3.2M15.5 8.5l3.2-3.2"/>',
+  bug: '<ellipse cx="12" cy="14" rx="5" ry="6"/><path d="M12 8V5M9.5 6.5L7.5 4M14.5 6.5l2-2.5M7 13H3.5M20.5 13H17M7.5 18l-2.5 2.5M16.5 18l2.5 2.5"/>',
+  eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  spray: '<path d="M8 10h8v11H8z"/><path d="M10 10V6h4v4M14 6h3M19 4v.01M21 6v.01M19 8v.01"/>',
+  shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  frame: '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M9 15c0-4 2.5-6 6-6 0 3.5-2 6-6 6z"/>',
+  layers: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+  moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'
 };
 const svg = (k, size = 24) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
 const LOGO = '<svg width="36" height="36" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="18" r="11" fill="#D93A25"/><path d="M16 8L12 4M16 8L20 4M16 8V3M16 8H9M16 8H23" stroke="#2E7D32" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>';
@@ -287,7 +381,7 @@ async function loadAdvisory() {
     if (before && before.version && a.version && before.version !== a.version) {
       toast('Disease advice was updated' + (a.last_reviewed ? ' (reviewed ' + dateText(a.last_reviewed) + ')' : '') + '.');
     }
-    if (state.view === 'details' || state.view === 'result') render();
+    if (['details', 'result', 'guide', 'library', 'home'].includes(state.view)) render();
   } catch {}
 }
 function keyOf(label) {
@@ -314,6 +408,78 @@ function info(label) {
   if (k) return DISEASES[k];
   return { name: prettyLabel(label), summary: "Compare the symptoms with your plant to confirm this result.",
     actions: ["Compare the symptoms with your plant", "Scan a second leaf to confirm", "Ask a local agriculturist if you are unsure"] };
+}
+/* ---------- Disease guide: type, cause and spread for each disease ---------- */
+const TYPES = {
+  fungus: { label: 'Fungus', tone: '#7A4F00', tint: '#FBEFD5', icon: 'leaf' },
+  mold: { label: 'Water mold', tone: '#1F5A85', tint: '#E1EEF7', icon: 'leaf' },
+  bacteria: { label: 'Bacteria', tone: '#9C2C1B', tint: '#FBE3DE', icon: 'bacteria' },
+  virus: { label: 'Virus', tone: '#563B99', tint: '#ECE6F8', icon: 'virus' },
+  pest: { label: 'Pest', tone: '#8E4500', tint: '#FCE8D4', icon: 'bug' },
+  healthy: { label: 'Healthy', tone: '#1B5E20', tint: '#D9F0DB', icon: 'check' }
+};
+// advisory.json can override any of these with "type", "agent" and "spread".
+const META = {
+  early_blight: { type: 'fungus', agent: 'Alternaria solani', spread: 'Wind and rain splash' },
+  late_blight: { type: 'mold', agent: 'Phytophthora infestans', spread: 'Wind and rain, very fast' },
+  septoria: { type: 'fungus', agent: 'Septoria lycopersici', spread: 'Rain splash and tools' },
+  target_spot: { type: 'fungus', agent: 'Corynespora cassiicola', spread: 'Long leaf wetness' },
+  leaf_mold: { type: 'fungus', agent: 'Passalora fulva', spread: 'Air, high humidity' },
+  bacterial_spot: { type: 'bacteria', agent: 'Xanthomonas spp.', spread: 'Rain splash and seed' },
+  curl: { type: 'virus', agent: 'Tomato yellow leaf curl virus', spread: 'Whiteflies' },
+  mosaic: { type: 'virus', agent: 'Tomato mosaic virus', spread: 'Hands, tools and seed' },
+  spider_mites: { type: 'pest', agent: 'Tetranychus urticae', spread: 'Hot, dry weather' },
+  healthy: { type: 'healthy', agent: '', spread: '' }
+};
+const ORDER = ['early_blight', 'late_blight', 'septoria', 'target_spot', 'leaf_mold', 'bacterial_spot', 'curl', 'mosaic', 'spider_mites', 'healthy'];
+function meta(k) {
+  const d = DISEASES[k] || {};
+  const m = Object.assign({ type: 'fungus', agent: '', spread: '' }, META[k] || {});
+  for (const f of ['type', 'agent', 'spread']) if (d[f]) m[f] = d[f];
+  if (d.healthy) m.type = 'healthy';
+  m.T = TYPES[m.type] || TYPES.fungus;
+  return m;
+}
+const libraryKeys = () => [...ORDER.filter(k => DISEASES[k]), ...Object.keys(DISEASES).filter(k => !ORDER.includes(k))];
+const exampleImg = k => `/img/diseases/${k}.jpg`;
+const toneStyle = T => `--tone:${T.tone};--tint:${T.tint}`;
+function dcardHtml(k) {
+  const d = DISEASES[k], m = meta(k);
+  return `<button class="dcard" data-guide="${esc(k)}" style="${toneStyle(m.T)}">
+    <span class="dimg">${svg(m.T.icon, 40)}<img src="${exampleImg(k)}" alt="" loading="lazy" onerror="this.remove()"></span>
+    <span class="dbody"><span class="tag">${m.T.label}</span><b>${esc(d.name)}</b><small>${esc(d.summary || '')}</small></span></button>`;
+}
+function libMatches(k) {
+  const d = DISEASES[k], m = meta(k), f = state.libFilter || 'all';
+  const q = (state.libQuery || '').trim().toLowerCase();
+  const typeOk = f === 'all' || (f === 'fungus' ? (m.type === 'fungus' || m.type === 'mold') : m.type === f);
+  const text = [d.name, d.summary, m.agent, ...(d.symptoms || [])].join(' ').toLowerCase();
+  return typeOk && (!q || text.includes(q));
+}
+function libListHtml() {
+  const keys = libraryKeys().filter(libMatches);
+  return keys.length ? `<div class="dgrid">${keys.map(dcardHtml).join('')}</div>` : '<p class="empty">No disease matches your search. Try another word, such as "spots" or "yellow".</p>';
+}
+const iconTitle = (icon, text) => `${svg(icon, 20).replace('<svg ', '<svg class="ic" ')}${text}`;
+// Full guide for one disease. photo = <img> HTML for the hero (example or the user's scan).
+function guideHtml(k, photo) {
+  const d = DISEASES[k], m = meta(k), T = m.T;
+  const italic = ['fungus', 'mold', 'bacteria', 'pest'].includes(m.type);
+  const treat = (d.actions || []).map((t, n) => `<li><span class="n">${n + 1}</span><span class="t">${esc(t)}</span></li>`).join('');
+  return `
+    <div class="hero" style="${toneStyle(T)}">${svg(T.icon, 72)}${photo}
+      <div class="shade"><span class="tag">${T.label}</span><h2>${esc(d.name)}</h2></div></div>
+    ${d.healthy ? '' : `<div class="facts">
+      <div class="fact"><span>Type</span><b>${T.label}</b></div>
+      <div class="fact"><span>Caused by</span><b>${italic ? '<i>' + esc(m.agent) + '</i>' : esc(m.agent)}</b></div>
+      <div class="fact"><span>Spreads by</span><b>${esc(m.spread)}</b></div></div>`}
+    <div class="card"><h3>${iconTitle('info', 'About')}</h3><p>${esc(d.summary || '')}</p></div>
+    ${listCard(iconTitle('eye', 'Signs to look for'), '', d.symptoms)}
+    ${listCard(iconTitle('help', 'Why it happens'), '', d.causes)}
+    ${treat ? `<div class="card mint"><h3>${iconTitle(d.healthy ? 'check' : 'spray', d.healthy ? 'Keep it healthy' : 'What to do')}</h3><ol class="steps">${treat}</ol></div>` : ''}
+    ${listCard(iconTitle('shield', 'Prevent it next time'), '', d.prevent)}
+    ${fpaCard(k)}
+    <p class="small">${sourcesLine()} This guide supports your decisions. For serious outbreaks, confirm with a local agriculturist.</p>`;
 }
 const level = p => (p >= 85 ? 'high' : p >= 60 ? 'medium' : 'low');
 const LEVEL = { high: { label: 'High', cls: 'chip-high' }, medium: { label: 'Medium', cls: 'chip-mid' }, low: { label: 'Low', cls: 'chip-low' } };
@@ -343,7 +509,7 @@ const dbClear = () => run('readwrite', s => s.clear());
 /* ---------- State ---------- */
 let scans = [];
 const urls = new Map();
-const state = { online: navigator.onLine, ready: true, msg: '', view: 'home', id: null, from: 'home', filter: 'all', busy: false, syncing: false, rejected: null, modelUpdate: null };
+const state = { online: navigator.onLine, ready: true, msg: '', view: 'home', id: null, from: 'home', filter: 'all', key: null, libFilter: 'all', libQuery: '', busy: false, syncing: false, rejected: null, modelUpdate: null };
 let installPrompt = null;
 
 function imgUrl(rec) {
@@ -620,7 +786,7 @@ async function checkHealth() {
     if (e.name !== 'AbortError') state.online = false;
   }
   renderStatus();
-  if (state.view === 'home') renderHome();
+  if (state.view === 'home') { renderHome(); renderStatus(); }
 }
 
 /* ---------- Actions ---------- */
@@ -690,6 +856,16 @@ function setTextSize(v) {
   if (!TEXT_SIZES[v]) return;
   settings.textSize = v; store.set('td_textSize', v); applyTextSize(); render();
 }
+const darkQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+const isDark = () => settings.theme === 'dark' || (settings.theme === 'system' && !!(darkQuery && darkQuery.matches));
+function applyTheme() {
+  const dark = isDark();
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  const m = document.querySelector('meta[name="theme-color"]');
+  if (m) m.setAttribute('content', dark ? '#0F1712' : '#2E7D32');
+}
+function setTheme(v) { settings.theme = v; store.set('td_theme', v); applyTheme(); render(); }
+if (darkQuery && darkQuery.addEventListener) darkQuery.addEventListener('change', () => { if (settings.theme === 'system') { applyTheme(); render(); } });
 function applyTextSize() { document.documentElement.style.fontSize = TEXT_SIZES[settings.textSize] || '100%'; }
 async function installApp() {
   if (!installPrompt) return;
@@ -715,14 +891,15 @@ function go(view, params = {}) {
   if (view !== 'home') clearRejected();
   state.view = view;
   state.id = params.id || null;
-  if (['home', 'history', 'settings'].includes(view)) state.from = view;
-  history.pushState({ view, id: state.id, from: state.from }, '');
+  state.key = params.key || null;
+  if (['home', 'library', 'history', 'settings'].includes(view)) state.from = view;
+  history.pushState({ view, id: state.id, key: state.key, from: state.from }, '');
   render();
   window.scrollTo(0, 0);
 }
 window.addEventListener('popstate', e => {
   const s = e.state || { view: 'home' };
-  state.view = s.view; state.id = s.id || null; state.from = s.from || 'home';
+  state.view = s.view; state.id = s.id || null; state.key = s.key || null; state.from = s.from || 'home';
   render();
 });
 const topbar = title => `<div class="topbar"><button class="back" data-action="back" aria-label="Go back">${svg('back', 22)}</button><h1 class="vt">${title}</h1><span class="spacer"></span></div>`;
@@ -743,13 +920,26 @@ function renderStatus() {
   else if (!state.ready) { cls = 'warn'; txt = 'Server problem'; icon = 'warn'; }
   document.querySelectorAll('.status-slot').forEach(el => { el.className = 'pill ' + cls + ' status-slot'; el.innerHTML = svg(icon, 16) + ' ' + txt; });
 }
+function greeting() {
+  const h = new Date().getHours();
+  return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
+}
+function statsHtml() {
+  const done = scans.filter(x => x.status === 'done');
+  if (!done.length) return '';
+  const sick = done.filter(x => !info(x.result.prediction).healthy).length;
+  return `<div class="stats">
+    <button class="stat" data-go="history"><b>${done.length}</b><span>Scans</span></button>
+    <button class="stat good" data-go="history"><b>${done.length - sick}</b><span>Healthy</span></button>
+    <button class="stat bad" data-go="history"><b>${sick}</b><span>Need attention</span></button></div>`;
+}
 function renderHome() {
   const pending = scans.filter(s => s.status === 'pending').length;
   const recent = scans.filter(s => s.status === 'done').slice(0, 3);
   const problem = state.online && !state.ready;
   $('view-home').innerHTML = `
     <div class="topbar"><div class="brand">${LOGO}<div><b>TomatoDoc</b><small>AI tomato disease detection</small></div></div><span class="pill status-slot"></span></div>
-    <div class="welcome"><div><h1 class="hello">Welcome!</h1><p>Let us keep your tomato plants healthy.</p></div>${PLANT}</div>
+    <div class="hero-card"><div><p class="eyebrow">${greeting()}</p><h1>Check your tomato plants</h1><p class="sub">Take a photo of one leaf to see if it is healthy and what to do.</p></div>${PLANT}</div>
     ${state.rejected ? `<div class="card" role="alert" style="border-color:var(--low-bg)">
       <div class="dhead"><img class="thumb" src="${state.rejected.url}" alt="The photo you just took"><div><h3 style="margin:0">Photo not checked</h3><p class="small" style="margin-top:.25rem">This photo was not saved.</p></div></div>
       <div class="notice low">${esc(state.rejected.msg)}</div>
@@ -766,10 +956,19 @@ function renderHome() {
     })() : ''}
     <button class="scan-btn" data-action="scan"><span class="scan-ic">${svg('camera', 34)}</span><span><span class="scan-title">Scan a leaf</span><span class="scan-sub">Take a photo to check for disease</span></span></button>
     <button class="btn btn-outline" data-action="gallery">${svg('gallery', 22)} Upload from gallery</button>
+    ${statsHtml()}
+    <details class="card tips"${scans.length ? '' : ' open'}><summary>${svg('help', 22)} Tips for a clear photo <span class="chev">${svg('chevron', 18)}</span></summary>
+      <div class="tipgrid">
+        <div class="tip"><i>${svg('leaf', 22)}</i>One leaf only</div>
+        <div class="tip"><i>${svg('frame', 22)}</i>Fill the frame</div>
+        <div class="tip"><i>${svg('sun', 22)}</i>Daylight, no shadow</div>
+      </div></details>
     ${problem ? `<div class="notice low">The analysis service has a problem${state.msg ? ': ' + esc(state.msg) : '.'} Your photos will be saved and analyzed later.</div>` : ''}
     ${pending ? `<button class="banner" data-go="history">${pending} ${pending === 1 ? 'leaf is' : 'leaves are'} waiting to be analyzed. Tap to see them.</button>` : ''}
+    <div class="section-head"><h2>Disease guide</h2><button class="link" data-go="library">See all</button></div>
+    <div class="hscroll">${libraryKeys().filter(k => !DISEASES[k].healthy).map(dcardHtml).join('')}</div>
     <div class="section-head"><h2>Recent diagnosis</h2><button class="link" data-go="history">View all</button></div>
-    ${recent.length ? recent.map(itemHtml).join('') : '<p class="empty">No scans yet. Tap “Scan a leaf” to check your first plant.</p>'}`;
+    ${recent.length ? recent.map(itemHtml).join('') : `<div class="empty-box"><i>${svg('leaf', 24)}</i><b style="color:var(--deep)">No scans yet</b><span>Tap “Scan a leaf” to check your first plant.</span></div>`}`;
 }
 function renderResult() {
   const v = $('view-result');
@@ -922,18 +1121,49 @@ function renderDetails() {
   const rec = scans.find(s => s.id === state.id);
   const head = topbar('Disease details');
   if (!rec || rec.status !== 'done') { v.innerHTML = head + '<p class="empty">Details are not available for this scan.</p>'; return; }
+  const k = keyOf(rec.result.prediction);
+  const mine = `<img src="${imgUrl(rec)}" alt="Your leaf photo"><span class="credit">Your photo</span>`;
+  if (k && DISEASES[k]) {
+    v.innerHTML = head + guideHtml(k, mine) + `
+      <button class="btn btn-outline" data-guide="${esc(k)}">${svg('eye', 22)} Compare with an example photo</button>
+      <button class="btn btn-solid" data-go="home">Back to home</button>`;
+    return;
+  }
   const i = info(rec.result.prediction);
-  const treat = (i.actions || []).map((t, n) => `<li><span class="n">${n + 1}</span><span class="t">${esc(t)}</span></li>`).join('');
   v.innerHTML = head + `
     <div class="card dhead" style="margin-top:.75rem"><img class="thumb" src="${imgUrl(rec)}" alt=""><h2>${esc(i.name)}</h2></div>
     <div class="card"><h3>Description</h3><p>${esc(i.summary)}</p></div>
-    ${listCard('Symptoms', '', i.symptoms)}
-    ${listCard('Causes', '', i.causes)}
-    ${treat ? `<div class="card mint"><h3>${i.healthy ? 'Keep it healthy' : 'Treatment'}</h3><ol class="steps">${treat}</ol></div>` : ''}
-    ${listCard('Prevent it next time', '', i.prevent)}
-    ${fpaCard(keyOf(rec.result.prediction))}
-    <p class="small">${sourcesLine()} This guide supports your decisions. For serious outbreaks, confirm with a local agriculturist.</p>
+    <p class="small">${sourcesLine()}</p>
     <button class="btn btn-solid" data-go="home">Back to home</button>`;
+}
+function renderLibrary() {
+  const f = (val, label) => `<button class="fchip" data-action="libfilter" data-value="${val}" aria-pressed="${(state.libFilter || 'all') === val}">${label}</button>`;
+  const n = libraryKeys().filter(k => !DISEASES[k].healthy).length;
+  $('view-library').innerHTML = `
+    <div class="topbar"><h1>Disease guide</h1><span class="pill status-slot"></span></div>
+    <p class="lead" style="margin:.4rem 0 0">The ${n} tomato leaf problems TomatoDoc can detect. Tap one to see its signs, causes and what to do.</p>
+    <label class="search">${svg('search', 20)}<input id="libSearch" type="search" placeholder="Search by name or symptom" value="${esc(state.libQuery || '')}" aria-label="Search diseases" autocomplete="off"></label>
+    <div class="chips scroll">${f('all', 'All')}${f('fungus', 'Fungus')}${f('bacteria', 'Bacteria')}${f('virus', 'Virus')}${f('pest', 'Pest')}</div>
+    <div id="libList">${libListHtml()}</div>`;
+}
+function renderGuide() {
+  const v = $('view-guide'), k = state.key;
+  if (!k || !DISEASES[k]) { v.innerHTML = topbar('Disease guide') + '<p class="empty">This disease was not found.</p>'; return; }
+  const name = DISEASES[k].name;
+  const example = `<img src="${exampleImg(k)}" alt="Example of ${esc(name)} on a tomato leaf" onerror="var c=this.parentNode.querySelector('.credit');if(c)c.remove();this.remove()"><span class="credit">Example photo · PlantVillage</span>`;
+  v.innerHTML = topbar('Disease guide') + guideHtml(k, example) + `
+    <button class="btn btn-solid" data-action="scan">${svg('camera', 22)} Scan a leaf</button>
+    <button class="btn btn-outline" data-go="library">${svg('book', 22)} See all diseases</button>`;
+}
+function dayLabel(ts) {
+  const d = new Date(ts), t = new Date(); t.setHours(0, 0, 0, 0);
+  const diff = Math.round((t - new Date(d).setHours(0, 0, 0, 0)) / 86400000);
+  return diff === 0 ? 'Today' : diff === 1 ? 'Yesterday' : d.toLocaleDateString([], { weekday: 'long', month: 'short', day: 'numeric' });
+}
+function byDay(list) {
+  let out = '', last = '';
+  for (const r of list) { const l = dayLabel(r.createdAt); if (l !== last) { out += `<h3 class="day-h">${esc(l)}</h3>`; last = l; } out += itemHtml(r); }
+  return out;
 }
 function renderHistory() {
   const pending = scans.filter(s => s.status === 'pending').sort((a, b) => a.createdAt - b.createdAt);
@@ -952,9 +1182,10 @@ function renderHistory() {
     <div class="chips">${f('all', 'All')}${f('diseased', 'Diseased')}${f('healthy', 'Healthy')}</div>
     ${pending.length ? `<h2 class="sub-h">Waiting for signal</h2>${pending.map(itemHtml).join('')}` : ''}
     <h2 class="sub-h">Analyzed</h2>
-    ${done.length ? done.map(itemHtml).join('') : '<p class="empty">Nothing here yet.</p>'}`;
+    ${done.length ? byDay(done) : `<div class="empty-box"><i>${svg('clock', 24)}</i><b style="color:var(--deep)">Nothing here yet</b><span>Your analyzed leaves will appear here.</span></div>`}`;
 }
 function renderSettings() {
+  const th = (val, label) => `<button data-action="theme" data-value="${val}" aria-pressed="${settings.theme === val}">${label}</button>`;
   const sz = (val, label) => `<button data-action="textsize" data-value="${val}" aria-pressed="${settings.textSize === val}">${label}</button>`;
   const standalone = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches;
   const installCard = installPrompt
@@ -962,6 +1193,9 @@ function renderSettings() {
     : `<div class="setting"><div><b>${standalone ? 'TomatoDoc is installed' : 'Add TomatoDoc to your home screen'}</b><small>${standalone ? 'You are using the installed app.' : 'Open your browser menu and choose Install app or Add to Home screen.'}</small></div></div>`;
   $('view-settings').innerHTML = `
     <div class="topbar"><h1>Settings</h1></div>
+    <h2 class="set-h">Appearance</h2>
+    <div class="seg" role="group" aria-label="Appearance">${th('system', 'Automatic')}${th('light', 'Light')}${th('dark', 'Dark')}</div>
+    <p class="small" style="margin:.4rem 0 0">Automatic follows your phone's setting.</p>
     <h2 class="set-h">Text size</h2>
     <div class="seg" role="group" aria-label="Text size">${sz('normal', 'Normal')}${sz('large', 'Large')}${sz('larger', 'Larger')}</div>
     <h2 class="set-h">Offline and signal</h2>
@@ -997,19 +1231,19 @@ async function updateOfflineStatus() {
 async function prepareOffline() {
   if (!navigator.onLine) { toast('Connect to the internet once to prepare offline diagnosis.', true); return; }
   overlay(true, 'Downloading offline diagnosis…');
-  try { await ensureDevice(); toast('Offline diagnosis is ready.'); }
+  try { await ensureDevice(); await Promise.all(libraryKeys().map(k => fetch(exampleImg(k)).catch(() => {}))); toast('Offline diagnosis is ready.'); }
   catch (e) { toast('Could not prepare offline diagnosis: ' + e.message, true); }
   finally { overlay(false); updateOfflineStatus(); }
 }
-const VIEWS = { home: renderHome, result: renderResult, details: renderDetails, history: renderHistory, settings: renderSettings };
+const VIEWS = { home: renderHome, result: renderResult, details: renderDetails, library: renderLibrary, guide: renderGuide, history: renderHistory, settings: renderSettings };
 function renderNav() {
-  const tabs = [['home', 'Home', 'home'], ['history', 'History', 'clock'], ['settings', 'Settings', 'sliders']];
+  const tabs = [['home', 'Home', 'home'], ['library', 'Diseases', 'book'], ['history', 'History', 'clock'], ['settings', 'Settings', 'sliders']];
   $('nav').innerHTML = tabs.map(([id, label, icon]) => `<button data-go="${id}">${svg(icon, 24)}<span>${label}</span></button>`).join('');
 }
 function render() {
   Object.keys(VIEWS).forEach(k => { $('view-' + k).hidden = state.view !== k; });
   VIEWS[state.view]();
-  const tab = (state.view === 'result' || state.view === 'details') ? state.from : state.view;
+  const tab = ['result', 'details', 'guide'].includes(state.view) ? state.from : state.view;
   document.querySelectorAll('.nav button').forEach(b => {
     const on = b.dataset.go === tab;
     b.classList.toggle('active', on);
@@ -1020,10 +1254,11 @@ function render() {
 
 /* ---------- Events ---------- */
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-go],[data-open],[data-action]');
+  const t = e.target.closest('[data-go],[data-open],[data-guide],[data-action]');
   if (!t) return;
   if (t.dataset.go) { if (t.dataset.go !== state.view) go(t.dataset.go); return; }
   if (t.dataset.open) { go('result', { id: t.dataset.open }); return; }
+  if (t.dataset.guide) { go('guide', { key: t.dataset.guide }); return; }
   const v = t.dataset.value;
   switch (t.dataset.action) {
     case 'scan': $('camInput').click(); break;
@@ -1032,7 +1267,10 @@ document.addEventListener('click', e => {
     case 'details': go('details', { id: state.id }); break;
     case 'sync': syncQueue(true); break;
     case 'filter': state.filter = v; render(); break;
+    case 'libfilter': state.libFilter = v; render(); break;
     case 'textsize': setTextSize(v); break;
+    case 'theme': setTheme(v); break;
+    case 'toggle-theme': setTheme(isDark() ? 'light' : 'dark'); break;
     case 'autosync':
       settings.autoSync = !settings.autoSync; store.set('td_autoSync', settings.autoSync); render();
       if (settings.autoSync) syncQueue();
@@ -1054,6 +1292,9 @@ document.addEventListener('click', e => {
       break;
   }
 });
+document.addEventListener('input', e => {
+  if (e.target.id === 'libSearch') { state.libQuery = e.target.value; $('libList').innerHTML = libListHtml(); }
+});
 ['camInput', 'galInput'].forEach(id => {
   $(id).addEventListener('change', e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; handleFile(f); });
 });
@@ -1066,6 +1307,7 @@ window.addEventListener('appinstalled', () => { installPrompt = null; toast('Tom
 /* ---------- Start ---------- */
 (async function init() {
   applyTextSize();
+  applyTheme();
   applyAdvisory(store.get('td_advisory', null));   // last saved copy, works offline
   renderNav();
   history.replaceState({ view: 'home', id: null, from: 'home' }, '');
