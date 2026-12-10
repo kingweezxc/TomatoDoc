@@ -56,3 +56,5 @@ ai/mistake_contact_sheets/
 !ai/models/tomatodoc_leaf_gate_best.keras
 !ai/models/tomatodoc_mobilenetv2_tuned_v4_logged_best.keras
 ai/models/backup_before_mobilenet/
+deploy_hf/
+backend/*.before_lite

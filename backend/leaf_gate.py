@@ -18,7 +18,7 @@ from pathlib import Path
 import os
 
 import numpy as np
-from tensorflow import keras
+import lite_model
 
 # ---- Tunable thresholds (record the values you use in the paper) ----
 MIN_PLANT_RATIO = 0.08   # share of leaf-coloured pixels required
@@ -44,12 +44,13 @@ _imagenet_labels = None
 def _load_gate():
     global _gate_model
     if _gate_model is None and GATE_MODEL_PATH.is_file():
-        _gate_model = keras.models.load_model(GATE_MODEL_PATH)
+        _gate_model = lite_model.load(GATE_MODEL_PATH)
     return _gate_model
 
 
 def _load_imagenet():
     global _imagenet_model, _imagenet_labels
+    from tensorflow import keras
     if _imagenet_model is None:
         _imagenet_model = keras.applications.MobileNetV2(
             weights="imagenet", include_top=True
@@ -97,6 +98,7 @@ def check_leaf(image):
             result.update(ok=False, reason="not_tomato")
         return result
 
+    from tensorflow import keras
     model, labels = _load_imagenet()
     array = keras.applications.mobilenet_v2.preprocess_input(
         np.asarray(image, dtype=np.float32)[None, ...]

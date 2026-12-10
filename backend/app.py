@@ -5,7 +5,7 @@ import os
 import numpy as np
 from flask import Flask, jsonify, request, send_from_directory
 from PIL import Image, UnidentifiedImageError
-from tensorflow import keras
+import lite_model
 
 import threading
 
@@ -82,7 +82,7 @@ def load_assets():
                 f"V4 class labels not found: {LABELS_PATH}"
             )
 
-        model = keras.models.load_model(MODEL_PATH)
+        model = lite_model.load(MODEL_PATH)
 
         with LABELS_PATH.open("r", encoding="utf-8") as f:
             labels = json.load(f)
