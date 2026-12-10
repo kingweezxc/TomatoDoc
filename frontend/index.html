@@ -256,6 +256,15 @@ const store = {
 const settings = { textSize: store.get('td_textSize', 'normal'), autoSync: store.get('td_autoSync', true), theme: store.get('td_theme', 'system') };
 const TEXT_SIZES = { normal: '100%', large: '112.5%', larger: '125%' };
 const MAX_HISTORY = 50;
+/* ---------- App version: when you change the app, raise APP_VERSION and
+   write what is new in APP_NOTES. Users see a "What's new" card once. ---------- */
+const APP_VERSION = '2.0';
+const APP_NOTES = [
+  'New Disease guide: see every disease with photos, signs and what to do',
+  'Dark mode (Settings, Appearance)',
+  'Tips for taking a clear leaf photo',
+  'History is now grouped by day'
+];
 
 /* ---------- Helpers ---------- */
 const $ = id => document.getElementById(id);
@@ -945,6 +954,10 @@ function renderHome() {
       <div class="notice low">${esc(state.rejected.msg)}</div>
       <p class="small" style="margin-top:0">Tips: use one tomato leaf, fill most of the frame, and take the photo in daylight.</p>
       <div class="center"><button class="link" data-action="dismiss-reject">Dismiss</button></div></div>` : ''}
+    ${state.appUpdated ? `<div class="card mint" role="status"><h3>${svg('check', 20)} TomatoDoc was updated</h3>
+      <p>Version ${esc(APP_VERSION)} is now on your phone. What's new:</p>
+      <ul class="dots" style="margin-top:.5rem">${APP_NOTES.map(t => `<li><span>${esc(t)}</span></li>`).join('')}</ul>
+      <div class="center" style="margin-top:.4rem"><button class="link" data-action="dismiss-whatsnew">Got it</button></div></div>` : ''}
     ${state.modelUpdate ? (() => {
       const u = state.modelUpdate, added = newDiseases(installedModel, u);
       return `<div class="card mint" role="status"><h3>${svg('download', 20)} New update available</h3>
@@ -1215,7 +1228,7 @@ function renderSettings() {
       <details class="about"><summary>Privacy</summary><p>Photos are sent only to the TomatoDoc server for analysis. Your scan history is stored on this device only.</p></details>
       <details class="about"><summary>Help and support</summary><p>Results are guidance, not a final diagnosis. For serious or fast-spreading problems, ask a local agriculturist.</p></details>
     </div>
-    <p class="version">TomatoDoc version 1.1</p>`;
+    <p class="version">TomatoDoc app version ${esc(APP_VERSION)}</p>`;
   updateOfflineStatus();
 }
 async function updateOfflineStatus() {
@@ -1277,6 +1290,7 @@ document.addEventListener('click', e => {
       break;
     case 'install': installApp(); break;
     case 'dismiss-reject': clearRejected(); render(); break;
+    case 'dismiss-whatsnew': state.appUpdated = false; store.set('td_appVersion', APP_VERSION); render(); break;
     case 'prep-offline': prepareOffline(); break;
     case 'apply-update': applyModelUpdate(); break;
     case 'delete': deleteScan(state.id); break;
@@ -1308,6 +1322,11 @@ window.addEventListener('appinstalled', () => { installPrompt = null; toast('Tom
 (async function init() {
   applyTextSize();
   applyTheme();
+  // Show "What's new" once after an app update; first-time users just start fresh.
+  const seenVersion = store.get('td_appVersion', null);
+  const usedBefore = store.get('td_advisory', null) !== null || store.get('td_model_config', null) !== null;
+  if (seenVersion === null && !usedBefore) store.set('td_appVersion', APP_VERSION);
+  else if (seenVersion !== APP_VERSION) state.appUpdated = true;
   applyAdvisory(store.get('td_advisory', null));   // last saved copy, works offline
   renderNav();
   history.replaceState({ view: 'home', id: null, from: 'home' }, '');
