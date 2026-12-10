@@ -1,0 +1,522 @@
+Total mistakes: 104
+
+Actual: Tomato___Target_Spot
+Predicted: Tomato___healthy
+Confidence: 99.84%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Target_Spot/Tomato___Target_Spot_original_1ec7a39a-7eec-434e-94ae-c6d32923b1e2___Com.G_TgS_FL 1107.JPG_80bb451f-25b9-4f4e-9200-eed721b1589d.JPG
+
+Actual: Tomato___Target_Spot
+Predicted: Tomato___healthy
+Confidence: 99.72%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Target_Spot/1ec7a39a-7eec-434e-94ae-c6d32923b1e2___Com.G_TgS_FL 1107.JPG
+
+Actual: Tomato___Tomato_mosaic_virus
+Predicted: Tomato___Leaf_Mold
+Confidence: 99.53%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Tomato_mosaic_virus/Tomato___Tomato_mosaic_virus_original_1ae794c7-287b-4a16-9cff-2fa11545eb00___PSU_CG 2102.JPG_20bbc5b3-10f3-45b7-bf5e-00ccef673592.JPG
+
+Actual: Tomato___Tomato_mosaic_virus
+Predicted: Tomato___Leaf_Mold
+Confidence: 99.53%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Tomato_mosaic_virus/Tomato___Tomato_mosaic_virus_original_1ae794c7-287b-4a16-9cff-2fa11545eb00___PSU_CG 2102.JPG_9605aa7c-51ad-4719-b09b-f5a1023d406c.JPG
+
+Actual: Tomato___Tomato_Yellow_Leaf_Curl_Virus
+Predicted: Tomato___Bacterial_spot
+Confidence: 99.38%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Tomato_Yellow_Leaf_Curl_Virus/1b984071-0529-4e15-9157-0b4b4a214d8f___UF.GRC_YLCV_Lab 08574.JPG
+
+Actual: Tomato___Septoria_leaf_spot
+Predicted: Tomato___Leaf_Mold
+Confidence: 99.18%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Septoria_leaf_spot/02b079eb-8c74-42bf-b956-d3aecdb9d4ad___JR_Sept.L.S 8522.JPG
+
+Actual: Tomato___Bacterial_spot
+Predicted: Tomato___Late_blight
+Confidence: 98.92%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Bacterial_spot/0db0e663-b580-45b3-bd20-bc8a7f3d8b34___GCREC_Bact.Sp 6189.JPG
+
+Actual: Tomato___Target_Spot
+Predicted: Tomato___healthy
+Confidence: 98.69%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Target_Spot/Tomato___Target_Spot_original_1cf38c9a-f005-455f-9101-a04239ccb9a4___Com.G_TgS_FL 0749.JPG_c081ed08-3695-46da-a7d1-1a10701d2206.JPG
+
+Actual: Tomato___Tomato_mosaic_virus
+Predicted: Tomato___Spider_mites Two-spotted_spider_mite
+Confidence: 98.49%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Tomato_mosaic_virus/00c07a77-15e6-4815-92d4-8d1e1afb7f3c___PSU_CG 2052.JPG
+
+Actual: Tomato___Target_Spot
+Predicted: Tomato___Spider_mites Two-spotted_spider_mite
+Confidence: 98.40%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Target_Spot/1c051bf2-9fb9-4d1f-b5c3-d813c0278aca___Com.G_TgS_FL 9683.JPG
+
+Actual: Tomato___Tomato_Yellow_Leaf_Curl_Virus
+Predicted: Tomato___Bacterial_spot
+Confidence: 98.39%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Tomato_Yellow_Leaf_Curl_Virus/1d284bff-229f-4fb3-89c6-afdaff9e6f3e___UF.GRC_YLCV_Lab 08577.JPG
+
+Actual: Tomato___Spider_mites Two-spotted_spider_mite
+Predicted: Tomato___healthy
+Confidence: 98.19%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Spider_mites Two-spotted_spider_mite/1e0febc9-f544-45bb-9a39-69722d288393___Com.G_SpM_FL 1578.JPG
+
+Actual: Tomato___Leaf_Mold
+Predicted: Tomato___Target_Spot
+Confidence: 97.90%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Leaf_Mold/2b8e612f-7448-44f7-899c-95b3c8291824___Crnl_L.Mold 6671.JPG
+
+Actual: Tomato___Early_blight
+Predicted: Tomato___Target_Spot
+Confidence: 97.14%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Early_blight/0fc8cb27-a10f-4587-a91d-4dbec9f839c7___RS_Erly.B 7715.JPG
+
+Actual: Tomato___Septoria_leaf_spot
+Predicted: Tomato___Bacterial_spot
+Confidence: 97.03%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Septoria_leaf_spot/Tomato___Septoria_leaf_spot_original_1f8a9dd1-e501-430d-9c80-7eaf0904961c___Matt.S_CG 2477.JPG_143c8c93-66d7-4f14-9cbb-1c27c2bb9c8f.JPG
+
+Actual: Tomato___Spider_mites Two-spotted_spider_mite
+Predicted: Tomato___healthy
+Confidence: 96.90%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Spider_mites Two-spotted_spider_mite/0ac9558f-1e02-4498-9584-887627587bc0___Com.G_SpM_FL 1148.JPG
+
+Actual: Tomato___Septoria_leaf_spot
+Predicted: Tomato___Bacterial_spot
+Confidence: 93.66%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Septoria_leaf_spot/1f8a9dd1-e501-430d-9c80-7eaf0904961c___Matt.S_CG 2477.JPG
+
+Actual: Tomato___Target_Spot
+Predicted: Tomato___Spider_mites Two-spotted_spider_mite
+Confidence: 92.99%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Target_Spot/01f0e0cb-83a7-4190-9645-bd06b70c8d65___Com.G_TgS_FL 8318.JPG
+
+Actual: Tomato___Spider_mites Two-spotted_spider_mite
+Predicted: Tomato___Leaf_Mold
+Confidence: 92.59%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Spider_mites Two-spotted_spider_mite/Tomato___Spider_mites Two-spotted_spider_mite_original_00fa99e8-2605-4d72-be69-98277587d84b___Com.G_SpM_FL 1453.JPG_5a4912ea-1fce-46e0-a929-f5b66622fc78.JPG
+
+Actual: Tomato___Spider_mites Two-spotted_spider_mite
+Predicted: Tomato___Leaf_Mold
+Confidence: 92.59%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Spider_mites Two-spotted_spider_mite/Tomato___Spider_mites Two-spotted_spider_mite_original_00fa99e8-2605-4d72-be69-98277587d84b___Com.G_SpM_FL 1453.JPG_7869a40f-45b5-4912-b358-2bcc41d5322c.JPG
+
+Actual: Tomato___Spider_mites Two-spotted_spider_mite
+Predicted: Tomato___Target_Spot
+Confidence: 91.96%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Spider_mites Two-spotted_spider_mite/1e2f0007-3bba-4d4c-b533-879a2be8ac04___Com.G_SpM_FL 9603.JPG
+
+Actual: Tomato___Early_blight
+Predicted: Tomato___Late_blight
+Confidence: 91.52%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Early_blight/Tomato___Early_blight_original_1c9e0f1a-7314-449c-9482-9059684ac82d___RS_Erly.B 7840.JPG_949a751a-4ac4-45d5-b63f-4da85982c869.JPG
+
+Actual: Tomato___Early_blight
+Predicted: Tomato___Late_blight
+Confidence: 91.20%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Early_blight/Tomato___Early_blight_original_0cd2270f-87f8-45b5-a4af-19fa34b2acaa___RS_Erly.B 9567.JPG_8e522fe9-5a4e-4f92-99d2-831e7bb04b96.JPG
+
+Actual: Tomato___Early_blight
+Predicted: Tomato___Target_Spot
+Confidence: 90.86%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Early_blight/Tomato___Early_blight_original_1b4a2ad5-057d-4fac-9188-648edbe49751___RS_Erly.B 7767.JPG_bc222e0d-ece2-4284-b7b2-86e2678e42e4.JPG
+
+Actual: Tomato___Spider_mites Two-spotted_spider_mite
+Predicted: Tomato___healthy
+Confidence: 89.78%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Spider_mites Two-spotted_spider_mite/1e802d57-3ff5-4527-8c9a-b1b764d6ccc9___Com.G_SpM_FL 1522.JPG
+
+Actual: Tomato___Tomato_mosaic_virus
+Predicted: Tomato___Leaf_Mold
+Confidence: 88.81%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Tomato_mosaic_virus/0dae2780-43e7-40ac-ae45-95e5318c8f32___PSU_CG 2290.JPG
+
+Actual: Tomato___Spider_mites Two-spotted_spider_mite
+Predicted: Tomato___healthy
+Confidence: 88.61%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Spider_mites Two-spotted_spider_mite/Tomato___Spider_mites Two-spotted_spider_mite_original_0f75930a-4f0c-49db-b5d8-6e4987b868eb___Com.G_SpM_FL 1729.JPG_d0a6bbe4-9b84-4d12-977f-c9db4a78807e.JPG
+
+Actual: Tomato___Septoria_leaf_spot
+Predicted: Tomato___Late_blight
+Confidence: 88.53%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Septoria_leaf_spot/1f11a23b-8dd3-4fc8-82cf-235cfcdaf5b2___Matt.S_CG 2783.JPG
+
+Actual: Tomato___Early_blight
+Predicted: Tomato___Target_Spot
+Confidence: 88.51%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Early_blight/1b4a2ad5-057d-4fac-9188-648edbe49751___RS_Erly.B 7767.JPG
+
+Actual: Tomato___Early_blight
+Predicted: Tomato___Target_Spot
+Confidence: 87.71%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Early_blight/Tomato___Early_blight_original_1b4a2ad5-057d-4fac-9188-648edbe49751___RS_Erly.B 7767.JPG_cfcf6141-3ac5-4223-8899-513a02af18b1.JPG
+
+Actual: Tomato___Early_blight
+Predicted: Tomato___Septoria_leaf_spot
+Confidence: 87.64%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Early_blight/00e7c4b2-3005-4558-9cfa-235e356cb7a8___RS_Erly.B 7844.JPG
+
+Actual: Tomato___Tomato_mosaic_virus
+Predicted: Tomato___Leaf_Mold
+Confidence: 87.02%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Tomato_mosaic_virus/Tomato___Tomato_mosaic_virus_original_1ae794c7-287b-4a16-9cff-2fa11545eb00___PSU_CG 2102.JPG_64fae1e0-2e1b-4971-8287-9692fe85b0dc.JPG
+
+Actual: Tomato___Target_Spot
+Predicted: Tomato___healthy
+Confidence: 86.21%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Target_Spot/1cf38c9a-f005-455f-9101-a04239ccb9a4___Com.G_TgS_FL 0749.JPG
+
+Actual: Tomato___Bacterial_spot
+Predicted: Tomato___Leaf_Mold
+Confidence: 86.01%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Bacterial_spot/0c9b7dd9-a0c7-4b6e-bb4d-b2e3cab833d0___GCREC_Bact.Sp 6081.JPG
+
+Actual: Tomato___Tomato_mosaic_virus
+Predicted: Tomato___Spider_mites Two-spotted_spider_mite
+Confidence: 85.55%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Tomato_mosaic_virus/0fcf9c2a-5c8c-4f37-aa43-6fd41d5e5442___PSU_CG 2055.JPG
+
+Actual: Tomato___Tomato_mosaic_virus
+Predicted: Tomato___Spider_mites Two-spotted_spider_mite
+Confidence: 85.25%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Tomato_mosaic_virus/Tomato___Tomato_mosaic_virus_original_00c07a77-15e6-4815-92d4-8d1e1afb7f3c___PSU_CG 2052.JPG_7a7d8144-d97b-4131-852e-f8cdfd1ecb61.JPG
+
+Actual: Tomato___Early_blight
+Predicted: Tomato___Late_blight
+Confidence: 83.13%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Early_blight/Tomato___Early_blight_original_0f12e22b-49a9-4d9a-84bc-76bb86ed2a14___RS_Erly.B 9572.JPG_30b38bf7-5db4-4fcb-9af6-493f829a63f9.JPG
+
+Actual: Tomato___Septoria_leaf_spot
+Predicted: Tomato___Target_Spot
+Confidence: 83.00%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Septoria_leaf_spot/2b45f5a7-e6d1-4750-9e92-bda4c2ca8bf0___Matt.S_CG 7672.JPG
+
+Actual: Tomato___Target_Spot
+Predicted: Tomato___healthy
+Confidence: 82.62%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Target_Spot/0a3b6099-c254-4bc3-8360-53a9f558a0c4___Com.G_TgS_FL 8259.JPG
+
+Actual: Tomato___Tomato_Yellow_Leaf_Curl_Virus
+Predicted: Tomato___Spider_mites Two-spotted_spider_mite
+Confidence: 80.80%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Tomato_Yellow_Leaf_Curl_Virus/1d2c329f-db43-4e47-b3bc-93f84ec812cc___YLCV_NREC 2310.JPG
+
+Actual: Tomato___Spider_mites Two-spotted_spider_mite
+Predicted: Tomato___Leaf_Mold
+Confidence: 79.95%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Spider_mites Two-spotted_spider_mite/Tomato___Spider_mites Two-spotted_spider_mite_original_1b43c451-503f-446e-9e31-dcfd3544fbcd___Com.G_SpM_FL 1245.JPG_30c6936b-9c7b-44bc-9739-4e3c75e641be.JPG
+
+Actual: Tomato___Tomato_mosaic_virus
+Predicted: Tomato___Spider_mites Two-spotted_spider_mite
+Confidence: 79.33%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Tomato_mosaic_virus/Tomato___Tomato_mosaic_virus_original_0fcf9c2a-5c8c-4f37-aa43-6fd41d5e5442___PSU_CG 2055.JPG_c2b6fed0-d7ec-4dc3-a3c1-a1e033978ed8.JPG
+
+Actual: Tomato___Tomato_mosaic_virus
+Predicted: Tomato___Spider_mites Two-spotted_spider_mite
+Confidence: 79.33%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Tomato_mosaic_virus/Tomato___Tomato_mosaic_virus_original_0fcf9c2a-5c8c-4f37-aa43-6fd41d5e5442___PSU_CG 2055.JPG_cc876f16-cde7-4f2c-bc13-4210a0f64a74.JPG
+
+Actual: Tomato___Tomato_mosaic_virus
+Predicted: Tomato___Target_Spot
+Confidence: 78.12%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Tomato_mosaic_virus/Tomato___Tomato_mosaic_virus_original_01b32f27-2b9b-4961-805b-8066bf4d90f1___PSU_CG 2417.JPG_5c3e565a-9a00-418e-b60c-dcfc7b7f7626.JPG
+
+Actual: Tomato___Tomato_mosaic_virus
+Predicted: Tomato___Target_Spot
+Confidence: 78.12%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Tomato_mosaic_virus/Tomato___Tomato_mosaic_virus_original_01b32f27-2b9b-4961-805b-8066bf4d90f1___PSU_CG 2417.JPG_d12017e3-aca4-49f1-b01c-8f4e418e6d5e.JPG
+
+Actual: Tomato___healthy
+Predicted: Tomato___Target_Spot
+Confidence: 76.53%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___healthy/Tomato___healthy_original_01c1da17-8d9f-4d69-8a1e-58d37453d3c3___RS_HL 9641.JPG_0a809db8-a6c6-466a-938b-93076625ac71.JPG
+
+Actual: Tomato___Early_blight
+Predicted: Tomato___Late_blight
+Confidence: 75.07%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Early_blight/Tomato___Early_blight_original_0c865fa4-b0bf-4e69-b39a-d97b068cef84___RS_Erly.B 7477.JPG_df830411-dc76-486f-b303-a542091e0287.JPG
+
+Actual: Tomato___Early_blight
+Predicted: Tomato___Target_Spot
+Confidence: 75.00%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Early_blight/Tomato___Early_blight_original_1c9e0f1a-7314-449c-9482-9059684ac82d___RS_Erly.B 7840.JPG_20cac74f-61bd-43c5-92ee-d8024d0510bb.JPG
+
+Actual: Tomato___Septoria_leaf_spot
+Predicted: Tomato___Early_blight
+Confidence: 73.97%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Septoria_leaf_spot/0bcb24a9-bf45-4008-b9df-1c729f977b17___Matt.S_CG 7835.JPG
+
+Actual: Tomato___Early_blight
+Predicted: Tomato___Late_blight
+Confidence: 71.84%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Early_blight/1bdb9ab4-1a7a-449a-b848-c446d7615d42___RS_Erly.B 8443.JPG
+
+Actual: Tomato___Tomato_mosaic_virus
+Predicted: Tomato___Leaf_Mold
+Confidence: 71.64%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Tomato_mosaic_virus/Tomato___Tomato_mosaic_virus_original_0bf3eb4c-e2cd-4e72-8834-4fc045bd67ae___PSU_CG 2414.JPG_e049958b-854c-46b4-abc9-2feeebe17186.JPG
+
+Actual: Tomato___Spider_mites Two-spotted_spider_mite
+Predicted: Tomato___healthy
+Confidence: 70.25%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Spider_mites Two-spotted_spider_mite/0db59779-c927-4b54-a258-73344972746b___Com.G_SpM_FL 1752.JPG
+
+Actual: Tomato___Early_blight
+Predicted: Tomato___Target_Spot
+Confidence: 69.94%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Early_blight/1c9e0f1a-7314-449c-9482-9059684ac82d___RS_Erly.B 7840.JPG
+
+Actual: Tomato___Tomato_mosaic_virus
+Predicted: Tomato___Leaf_Mold
+Confidence: 69.62%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Tomato_mosaic_virus/Tomato___Tomato_mosaic_virus_original_0c676b36-7985-42e8-b550-83e2b1c55535___PSU_CG 2177.JPG_bcac7def-df75-4089-9124-b3083d912a41.JPG
+
+Actual: Tomato___Spider_mites Two-spotted_spider_mite
+Predicted: Tomato___Target_Spot
+Confidence: 68.04%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Spider_mites Two-spotted_spider_mite/1d34e045-0cee-4bea-bd14-3a60de7c255e___Com.G_SpM_FL 1312.JPG
+
+Actual: Tomato___Septoria_leaf_spot
+Predicted: Tomato___Bacterial_spot
+Confidence: 67.84%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Septoria_leaf_spot/0b6a9374-858d-49ce-8a94-ab57c957718c___Matt.S_CG 2488.JPG
+
+Actual: Tomato___Spider_mites Two-spotted_spider_mite
+Predicted: Tomato___Target_Spot
+Confidence: 67.75%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Spider_mites Two-spotted_spider_mite/0a7714a4-530b-49e0-821f-be8d33c588ac___Com.G_SpM_FL 1775.JPG
+
+Actual: Tomato___Early_blight
+Predicted: Tomato___Spider_mites Two-spotted_spider_mite
+Confidence: 67.58%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Early_blight/00c5c908-fc25-4710-a109-db143da23112___RS_Erly.B 7778.JPG
+
+Actual: Tomato___Early_blight
+Predicted: Tomato___Late_blight
+Confidence: 67.46%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Early_blight/1ba9a636-a673-45bc-b515-4fe6848f271e___RS_Erly.B 9605.JPG
+
+Actual: Tomato___Septoria_leaf_spot
+Predicted: Tomato___Bacterial_spot
+Confidence: 67.30%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Septoria_leaf_spot/1ab6abd3-f48e-4176-9871-84e611f5b53f___Matt.S_CG 1363.JPG
+
+Actual: Tomato___Tomato_Yellow_Leaf_Curl_Virus
+Predicted: Tomato___Spider_mites Two-spotted_spider_mite
+Confidence: 64.82%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Tomato_Yellow_Leaf_Curl_Virus/1da736d4-1d24-47f8-9989-bfed656a7e9d___YLCV_NREC 1989.JPG
+
+Actual: Tomato___Tomato_mosaic_virus
+Predicted: Tomato___Leaf_Mold
+Confidence: 64.27%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Tomato_mosaic_virus/Tomato___Tomato_mosaic_virus_original_0dae2780-43e7-40ac-ae45-95e5318c8f32___PSU_CG 2290.JPG_fd09cbc4-24cc-4e9d-8c99-32b830d73626.JPG
+
+Actual: Tomato___Spider_mites Two-spotted_spider_mite
+Predicted: Tomato___healthy
+Confidence: 63.86%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Spider_mites Two-spotted_spider_mite/Tomato___Spider_mites Two-spotted_spider_mite_original_0f75930a-4f0c-49db-b5d8-6e4987b868eb___Com.G_SpM_FL 1729.JPG_ff26aea9-d494-4184-b108-5c5b50af38fc.JPG
+
+Actual: Tomato___healthy
+Predicted: Tomato___Target_Spot
+Confidence: 62.90%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___healthy/0c3eaf2d-8203-441d-9248-1c64e00b5b8b___RS_HL 0018.JPG
+
+Actual: Tomato___Leaf_Mold
+Predicted: Tomato___Target_Spot
+Confidence: 62.48%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Leaf_Mold/0eda4dc5-7f7b-4e27-9e53-1e0326eef88e___Crnl_L.Mold 8850.JPG
+
+Actual: Tomato___Target_Spot
+Predicted: Tomato___Early_blight
+Confidence: 62.26%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Target_Spot/Tomato___Target_Spot_original_1b46f9fb-4e90-4cbf-bad5-78414e389be2___Com.G_TgS_FL 8001.JPG_73fe7955-2c61-414b-b885-de9028952d31.JPG
+
+Actual: Tomato___Early_blight
+Predicted: Tomato___Target_Spot
+Confidence: 61.99%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Early_blight/Tomato___Early_blight_original_1b4a2ad5-057d-4fac-9188-648edbe49751___RS_Erly.B 7767.JPG_9ca15bb4-cf2c-43d1-9f3a-6371cd7c3bdb.JPG
+
+Actual: Tomato___Septoria_leaf_spot
+Predicted: Tomato___Leaf_Mold
+Confidence: 61.83%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Septoria_leaf_spot/1da58848-43c5-44ce-974e-bdd0b3c6e7d5___JR_Sept.L.S 8363.JPG
+
+Actual: Tomato___Early_blight
+Predicted: Tomato___Late_blight
+Confidence: 60.77%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Early_blight/Tomato___Early_blight_original_1bdb9ab4-1a7a-449a-b848-c446d7615d42___RS_Erly.B 8443.JPG_8bf1bf94-24a6-488a-ada7-6ee3c7fdef06.JPG
+
+Actual: Tomato___Tomato_Yellow_Leaf_Curl_Virus
+Predicted: Tomato___Bacterial_spot
+Confidence: 60.74%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Tomato_Yellow_Leaf_Curl_Virus/1c5a96dd-01aa-4481-83a9-5c6f650ab2b5___UF.GRC_YLCV_Lab 08543.JPG
+
+Actual: Tomato___Early_blight
+Predicted: Tomato___Late_blight
+Confidence: 59.13%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Early_blight/0bd357fe-1e54-4c65-979c-e894e0b8a3aa___RS_Erly.B 8328.JPG
+
+Actual: Tomato___Late_blight
+Predicted: Tomato___Leaf_Mold
+Confidence: 56.91%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Late_blight/0ccaeb36-37ff-4328-91c8-99aabd68f442___RS_Late.B 6596.JPG
+
+Actual: Tomato___Tomato_mosaic_virus
+Predicted: Tomato___Leaf_Mold
+Confidence: 56.66%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Tomato_mosaic_virus/Tomato___Tomato_mosaic_virus_original_00c07a77-15e6-4815-92d4-8d1e1afb7f3c___PSU_CG 2052.JPG_0c10b967-a382-4d10-a243-8a456877e764.JPG
+
+Actual: Tomato___Tomato_mosaic_virus
+Predicted: Tomato___Leaf_Mold
+Confidence: 56.66%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Tomato_mosaic_virus/Tomato___Tomato_mosaic_virus_original_00c07a77-15e6-4815-92d4-8d1e1afb7f3c___PSU_CG 2052.JPG_55189a0d-0cfc-406d-8b7a-519c76bc908a.JPG
+
+Actual: Tomato___Septoria_leaf_spot
+Predicted: Tomato___Target_Spot
+Confidence: 55.94%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Septoria_leaf_spot/Tomato___Septoria_leaf_spot_original_1f51fffd-4e03-4aca-be68-d78e12538d50___Matt.S_CG 7451.JPG_a8ad6940-8803-4884-b920-ce04f247494a.JPG
+
+Actual: Tomato___Bacterial_spot
+Predicted: Tomato___Target_Spot
+Confidence: 55.57%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Bacterial_spot/1addf690-441a-40c5-b1e7-c618a8af1f40___GCREC_Bact.Sp 3744.JPG
+
+Actual: Tomato___Septoria_leaf_spot
+Predicted: Tomato___Target_Spot
+Confidence: 54.71%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Septoria_leaf_spot/0ca7ed02-4540-47df-b01d-194b23226a2d___Matt.S_CG 1733.JPG
+
+Actual: Tomato___Spider_mites Two-spotted_spider_mite
+Predicted: Tomato___healthy
+Confidence: 53.51%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Spider_mites Two-spotted_spider_mite/Tomato___Spider_mites Two-spotted_spider_mite_original_1e0febc9-f544-45bb-9a39-69722d288393___Com.G_SpM_FL 1578.JPG_9423a571-4098-4bdf-9d19-7fc5ec799900.JPG
+
+Actual: Tomato___Target_Spot
+Predicted: Tomato___healthy
+Confidence: 52.25%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Target_Spot/0fccb8d0-3f91-442c-8d74-6dbfb163f8a9___Com.G_TgS_FL 8365.JPG
+
+Actual: Tomato___Target_Spot
+Predicted: Tomato___Spider_mites Two-spotted_spider_mite
+Confidence: 52.20%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Target_Spot/01e0b8b1-e713-4c6d-973b-f7636280c58a___Com.G_TgS_FL 9816.JPG
+
+Actual: Tomato___Septoria_leaf_spot
+Predicted: Tomato___Bacterial_spot
+Confidence: 51.83%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Septoria_leaf_spot/0c8fd2f4-9c26-4e6d-90b5-fae10602579c___Matt.S_CG 1072.JPG
+
+Actual: Tomato___Septoria_leaf_spot
+Predicted: Tomato___Bacterial_spot
+Confidence: 51.83%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Septoria_leaf_spot/Tomato___Septoria_leaf_spot_original_0c8fd2f4-9c26-4e6d-90b5-fae10602579c___Matt.S_CG 1072.JPG_b798b132-0516-46e1-ba18-83b024cef558.JPG
+
+Actual: Tomato___Tomato_mosaic_virus
+Predicted: Tomato___Septoria_leaf_spot
+Confidence: 51.33%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Tomato_mosaic_virus/Tomato___Tomato_mosaic_virus_original_01b32f27-2b9b-4961-805b-8066bf4d90f1___PSU_CG 2417.JPG_02358efc-6cd3-441a-83a7-2040d9c828b9.JPG
+
+Actual: Tomato___Tomato_mosaic_virus
+Predicted: Tomato___Septoria_leaf_spot
+Confidence: 51.33%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Tomato_mosaic_virus/Tomato___Tomato_mosaic_virus_original_01b32f27-2b9b-4961-805b-8066bf4d90f1___PSU_CG 2417.JPG_b203c9fb-8fb0-4bb2-9f9c-d48f878d4eab.JPG
+
+Actual: Tomato___Septoria_leaf_spot
+Predicted: Tomato___Target_Spot
+Confidence: 50.90%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Septoria_leaf_spot/0c1aa7e5-a820-4fb8-8bc2-623a6056e749___JR_Sept.L.S 2659.JPG
+
+Actual: Tomato___Tomato_mosaic_virus
+Predicted: Tomato___Septoria_leaf_spot
+Confidence: 48.99%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Tomato_mosaic_virus/Tomato___Tomato_mosaic_virus_original_01b32f27-2b9b-4961-805b-8066bf4d90f1___PSU_CG 2417.JPG_a64928ae-fbea-4c0d-8098-b45dac289f2a.JPG
+
+Actual: Tomato___Tomato_mosaic_virus
+Predicted: Tomato___Septoria_leaf_spot
+Confidence: 48.73%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Tomato_mosaic_virus/Tomato___Tomato_mosaic_virus_original_0fefaaee-79e4-45a6-8606-5a4ab1ea43a2___PSU_CG 2398.JPG_a0921651-cca0-4e3e-bc68-518cb4f40da5.JPG
+
+Actual: Tomato___Tomato_mosaic_virus
+Predicted: Tomato___Septoria_leaf_spot
+Confidence: 48.73%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Tomato_mosaic_virus/Tomato___Tomato_mosaic_virus_original_0fefaaee-79e4-45a6-8606-5a4ab1ea43a2___PSU_CG 2398.JPG_a9b36891-8bdd-4624-9788-78f296952651.JPG
+
+Actual: Tomato___Spider_mites Two-spotted_spider_mite
+Predicted: Tomato___Target_Spot
+Confidence: 48.39%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Spider_mites Two-spotted_spider_mite/1e06dafa-f977-4354-992e-3271f34a2344___Com.G_SpM_FL 9601.JPG
+
+Actual: Tomato___Late_blight
+Predicted: Tomato___Target_Spot
+Confidence: 48.20%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Late_blight/1b5ec98a-5be3-408c-8d8c-e3042f68e225___RS_Late.B 5016.JPG
+
+Actual: Tomato___Target_Spot
+Predicted: Tomato___Spider_mites Two-spotted_spider_mite
+Confidence: 46.84%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Target_Spot/Tomato___Target_Spot_original_1cc31c92-0fbd-488a-b0a2-ef25f985bf13___Com.G_TgS_FL 9840.JPG_b0cf161d-ad5b-4056-89ca-f4f19ec52a57.JPG
+
+Actual: Tomato___Early_blight
+Predicted: Tomato___Target_Spot
+Confidence: 44.30%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Early_blight/Tomato___Early_blight_original_0e2abcfb-e62b-4c61-a24a-0800cad904a8___RS_Erly.B 7382.JPG_3208d72f-ab11-46af-b06a-4b7c4f5b0396.JPG
+
+Actual: Tomato___Bacterial_spot
+Predicted: Tomato___Spider_mites Two-spotted_spider_mite
+Confidence: 41.45%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Bacterial_spot/0e591ff9-a58f-4748-ac0f-984233f441af___GCREC_Bact.Sp 3292.JPG
+
+Actual: Tomato___Target_Spot
+Predicted: Tomato___Early_blight
+Confidence: 40.75%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Target_Spot/Tomato___Target_Spot_original_0ff11bec-6751-47dc-86a0-cf28682f13d3___Com.G_TgS_FL 7907.JPG_36d7716d-c8cb-4df3-8072-01f9f46765c0.JPG
+
+Actual: Tomato___Target_Spot
+Predicted: Tomato___Leaf_Mold
+Confidence: 40.49%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Target_Spot/Tomato___Target_Spot_original_0f5f2efc-3544-4fbc-8dcc-e623577596bc___Com.G_TgS_FL 9869.JPG_c3f1d38a-414f-47a3-b40a-f7303e5f65eb.JPG
+
+Actual: Tomato___Septoria_leaf_spot
+Predicted: Tomato___healthy
+Confidence: 40.47%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Septoria_leaf_spot/1a555e99-78f6-459f-8572-b877b2e7b73c___Matt.S_CG 7415.JPG
+
+Actual: Tomato___Target_Spot
+Predicted: Tomato___Spider_mites Two-spotted_spider_mite
+Confidence: 39.65%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Target_Spot/Tomato___Target_Spot_original_0ed61d9f-3301-4088-a020-ccc9ebed8b21___Com.G_TgS_FL 8399.JPG_bbbe468a-f2f2-49db-9d3b-776cfc3c0bd9.JPG
+
+Actual: Tomato___Tomato_mosaic_virus
+Predicted: Tomato___Leaf_Mold
+Confidence: 39.35%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Tomato_mosaic_virus/Tomato___Tomato_mosaic_virus_original_0ce34f26-3bd6-420e-ba31-0373b465f267___PSU_CG 2099.JPG_35797550-40cc-4a7d-855b-91c681c18eb5.JPG
+
+Actual: Tomato___Tomato_mosaic_virus
+Predicted: Tomato___Leaf_Mold
+Confidence: 39.35%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Tomato_mosaic_virus/Tomato___Tomato_mosaic_virus_original_0ce34f26-3bd6-420e-ba31-0373b465f267___PSU_CG 2099.JPG_afd14471-b285-4e0f-9750-d094f30af7b4.JPG
+
+Actual: Tomato___Spider_mites Two-spotted_spider_mite
+Predicted: Tomato___Leaf_Mold
+Confidence: 37.33%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Spider_mites Two-spotted_spider_mite/1fd449fe-904b-4df4-bdb1-a6b5c701efab___Com.G_SpM_FL 9346.JPG
+
+Actual: Tomato___Early_blight
+Predicted: Tomato___Leaf_Mold
+Confidence: 36.53%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Early_blight/Tomato___Early_blight_original_0a2726e0-3358-4a46-b6dc-563a5a9f2bdf___RS_Erly.B 7860.JPG_16d7cf79-6ee6-49d3-aded-2475163ce834.JPG
+
+Actual: Tomato___Early_blight
+Predicted: Tomato___Spider_mites Two-spotted_spider_mite
+Confidence: 33.17%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Early_blight/0e2abcfb-e62b-4c61-a24a-0800cad904a8___RS_Erly.B 7382.JPG
+
+Actual: Tomato___Early_blight
+Predicted: Tomato___Spider_mites Two-spotted_spider_mite
+Confidence: 31.67%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Early_blight/Tomato___Early_blight_original_00c5c908-fc25-4710-a109-db143da23112___RS_Erly.B 7778.JPG_905d95f1-38f7-4b17-a744-1993801e6291.JPG
+
+Actual: Tomato___Tomato_mosaic_virus
+Predicted: Tomato___Late_blight
+Confidence: 29.98%
+Image: /home/kingweezxc/projects/TomatoDoc/ai/dataset/raw/tomato/val/Tomato___Tomato_mosaic_virus/Tomato___Tomato_mosaic_virus_original_0bf3eb4c-e2cd-4e72-8834-4fc045bd67ae___PSU_CG 2414.JPG_5bce0dc3-c06c-452f-af6e-5426b80a4daa.JPG
+

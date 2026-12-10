@@ -39,3 +39,20 @@ ai/models/*.keras
 *.log
 .DS_Store
 Thumbs.db
+
+# Large or private data (not needed to run the app)
+ai/plantdoc/
+ai/gate_negatives/
+ai/export/
+ai/field_raw/
+ai/field_raw_heic_originals/
+ai/field_photos/
+ai/gate_test/
+ai/check_one/
+ai/mistake_contact_sheets/
+
+# Models the server loads (plus V4 for the paper)
+!ai/models/tomatodoc_mobilenetv2_v5_field_best.keras
+!ai/models/tomatodoc_leaf_gate_best.keras
+!ai/models/tomatodoc_mobilenetv2_tuned_v4_logged_best.keras
+ai/models/backup_before_mobilenet/

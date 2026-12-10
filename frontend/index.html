@@ -266,8 +266,36 @@ const DISEASES = {
     actions: ["Remove and bag infected plants early", "Check leaf undersides for whiteflies", "Ask your agriculturist about whitefly control and resistant varieties"],
     prevent: ["Use resistant varieties and healthy seedlings", "Cover seedbeds with insect nets", "Control weeds around the field"] }
 };
+/* ---------- Server advisory: editable advice + auto-updated FPA product list ---------- */
+let ADVISORY = null;
+function applyAdvisory(a) {
+  if (!a || typeof a !== 'object') return;
+  if (a.diseases && typeof a.diseases === 'object') {
+    for (const k of Object.keys(a.diseases)) DISEASES[k] = Object.assign({}, DISEASES[k] || {}, a.diseases[k]);
+  }
+  ADVISORY = a;
+}
+async function loadAdvisory() {
+  if (!navigator.onLine) return;
+  try {
+    const r = await fetch('/api/advisory', { cache: 'no-store' });
+    if (!r.ok) return;
+    const a = await r.json();
+    const before = store.get('td_advisory', null);
+    store.set('td_advisory', a);
+    applyAdvisory(a);
+    if (before && before.version && a.version && before.version !== a.version) {
+      toast('Disease advice was updated' + (a.last_reviewed ? ' (reviewed ' + dateText(a.last_reviewed) + ')' : '') + '.');
+    }
+    if (state.view === 'details' || state.view === 'result') render();
+  } catch {}
+}
 function keyOf(label) {
   const s = String(label).toLowerCase();
+  // A disease added later only needs an advisory.json entry whose key is its
+  // label in lower case with underscores (e.g. "Tomato___Fusarium_wilt" -> "fusarium_wilt").
+  const norm = s.replace(/^tomato_+/, '').replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+  if (DISEASES[norm]) return norm;
   if (s.includes('healthy')) return 'healthy';
   if (s.includes('bacterial')) return 'bacterial_spot';
   if (/early.?blight/.test(s)) return 'early_blight';
@@ -315,7 +343,7 @@ const dbClear = () => run('readwrite', s => s.clear());
 /* ---------- State ---------- */
 let scans = [];
 const urls = new Map();
-const state = { online: navigator.onLine, ready: true, msg: '', view: 'home', id: null, from: 'home', filter: 'all', busy: false, syncing: false };
+const state = { online: navigator.onLine, ready: true, msg: '', view: 'home', id: null, from: 'home', filter: 'all', busy: false, syncing: false, rejected: null, modelUpdate: null };
 let installPrompt = null;
 
 function imgUrl(rec) {
@@ -362,6 +390,9 @@ async function compress(file, max = 640, quality = 0.82) {
 
 /* ---------- Server calls ---------- */
 class NetErr extends Error {}
+/* The server looked at the photo and refused it (not a tomato leaf, no leaf,
+   or too unclear). Retrying the same photo will not help, so it is not queued. */
+class RejectErr extends Error {}
 async function analyzeBlob(blob) {
   let r;
   try {
@@ -376,18 +407,200 @@ async function analyzeBlob(blob) {
   }
   let data;
   try { data = await r.json(); } catch { throw new Error('The server returned an unexpected response.'); }
-  if (!r.ok) throw new Error(data.error || 'Prediction failed.');
+  if (!r.ok) {
+    if (data && data.rejected) throw new RejectErr(data.error || 'This photo could not be checked. Please take another photo.');
+    throw new Error(data.error || 'Prediction failed.');
+  }
   if (!data || !data.prediction) throw new Error('The server returned an unexpected response.');
   return data;
 }
+/* ---------- On-device (offline) diagnosis ----------
+   The same two models the server uses (tomato leaf gate + MobileNetV2 disease
+   model), converted to TensorFlow.js and stored on the phone by the service
+   worker. Same steps and thresholds as backend/app.py and leaf_gate.py. */
+const DEVICE = { disease: null, gate: null, labels: null, cfg: null, loading: null };
+const REJECT_MESSAGES = {
+  no_leaf: 'No leaf was found in this photo. Take a close photo of one tomato leaf so it fills most of the frame.',
+  not_tomato: 'This does not look like a tomato leaf. TomatoDoc can only check tomato leaves.',
+  unclear: 'TomatoDoc could not identify this leaf clearly. Retake the photo in good light with one leaf filling the frame.'
+};
+function loadScript(src) {
+  return new Promise((res, rej) => {
+    const s = document.createElement('script');
+    s.src = src; s.onload = res; s.onerror = () => rej(new Error('Could not load ' + src));
+    document.head.appendChild(s);
+  });
+}
+/* Model versions. /models/config.json on the server always describes the
+   newest published detector (version, release notes, class labels, file
+   folders, thresholds). The phone remembers which version it has installed;
+   when the server has a newer one, the app shows "New update available". */
+const MODEL_KEY = 'td_model_config';
+let installedModel = store.get(MODEL_KEY, null);
+async function fetchLatestModelConfig() {
+  const r = await fetch('/models/config.json', { cache: 'no-store' });
+  if (!r.ok) throw new Error('No detector information on the server.');
+  return r.json();
+}
+function loadModels(cfg) {
+  return Promise.all([
+    tf.loadGraphModel(cfg.disease_path + 'model.json'),
+    tf.loadGraphModel(cfg.gate_path + 'model.json')
+  ]);
+}
+function ensureDevice() {
+  if (DEVICE.disease) return Promise.resolve(DEVICE);
+  if (!DEVICE.loading) {
+    DEVICE.loading = (async () => {
+      if (!window.tf) await loadScript('/vendor/tf.min.js');
+      // Use the installed version; the first time, install the newest one.
+      const cfg = installedModel || await fetchLatestModelConfig();
+      const [disease, gate] = await loadModels(cfg);
+      if (!installedModel) { installedModel = cfg; store.set(MODEL_KEY, cfg); }
+      Object.assign(DEVICE, { disease, gate, labels: cfg.labels, cfg });
+      return DEVICE;
+    })().catch(e => { DEVICE.loading = null; throw e; });
+  }
+  return DEVICE.loading;
+}
+async function deviceReady() {
+  if (DEVICE.disease) return true;
+  if (!('caches' in window) || !installedModel) return false;
+  try {
+    return !!(await caches.match(installedModel.disease_path + 'model.json'))
+      && !!(await caches.match(installedModel.gate_path + 'model.json'));
+  } catch { return false; }
+}
+async function checkModelUpdate() {
+  if (!navigator.onLine || !installedModel) return;   // first install happens on first use or Prepare
+  let latest;
+  try { latest = await fetchLatestModelConfig(); } catch { return; }
+  if (latest.model_version && latest.model_version !== installedModel.model_version) {
+    state.modelUpdate = latest;
+    if (state.view === 'home' || state.view === 'settings') render();
+  }
+}
+function newDiseases(oldCfg, newCfg) {
+  const had = new Set((oldCfg && oldCfg.labels) || []);
+  return (newCfg.labels || []).filter(l => !had.has(l)).map(l => info(l).name);
+}
+async function removeOldModelFiles(oldCfg, newCfg) {
+  const keep = [newCfg.disease_path, newCfg.gate_path];
+  const drop = [oldCfg.disease_path, oldCfg.gate_path].filter(p => p && !keep.includes(p));
+  if (!drop.length || !('caches' in window)) return;
+  for (const name of await caches.keys()) {
+    const cache = await caches.open(name);
+    for (const req of await cache.keys()) {
+      const path = new URL(req.url).pathname;
+      if (drop.some(p => path.startsWith(p))) await cache.delete(req);
+    }
+  }
+}
+async function applyModelUpdate() {
+  const latest = state.modelUpdate;
+  if (!latest) return;
+  if (!navigator.onLine) { toast('Connect to the internet to download the update.', true); return; }
+  overlay(true, 'Downloading the update…');
+  try {
+    if (!window.tf) await loadScript('/vendor/tf.min.js');
+    const [disease, gate] = await loadModels(latest);   // saved on the phone by the service worker
+    const old = installedModel;
+    if (DEVICE.disease) { DEVICE.disease.dispose(); DEVICE.gate.dispose(); }
+    Object.assign(DEVICE, { disease, gate, labels: latest.labels, cfg: latest, loading: null });
+    installedModel = latest; store.set(MODEL_KEY, latest); state.modelUpdate = null;
+    await removeOldModelFiles(old, latest);
+    const added = newDiseases(old, latest);
+    toast(added.length ? 'Update installed. TomatoDoc can now detect: ' + added.join(', ') + '.' : 'Update installed.');
+  } catch (e) {
+    toast('The update could not be downloaded (' + e.message + '). Your current version still works.', true);
+  } finally {
+    overlay(false); render();
+  }
+}
+async function photoCanvas(blob, size) {
+  // Stretch to size x size, like the server's PIL resize.
+  const bmp = await createImageBitmap(blob);
+  const c = document.createElement('canvas');
+  c.width = c.height = size;
+  const g = c.getContext('2d');
+  g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'medium';
+  g.drawImage(bmp, 0, 0, size, size);
+  if (bmp.close) bmp.close();
+  return c;
+}
+function plantRatio(canvas) {
+  // Same rule as leaf_gate.plant_pixel_ratio (hue/saturation/value on a 0-255 scale).
+  const d = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
+  let plant = 0;
+  for (let i = 0; i < d.length; i += 4) {
+    const r = d[i], g = d[i + 1], b = d[i + 2];
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), delta = mx - mn;
+    const s = mx === 0 ? 0 : delta * 255 / mx;
+    let h = 0;
+    if (delta) {
+      if (mx === r) h = ((g - b) / delta) % 6;
+      else if (mx === g) h = (b - r) / delta + 2;
+      else h = (r - g) / delta + 4;
+      h *= 60; if (h < 0) h += 360;
+    }
+    const hue = h * 255 / 360;
+    if (hue >= 7 && hue <= 120 && s >= 40 && mx >= 40) plant++;
+  }
+  return plant / (d.length / 4);
+}
+async function analyzeOnDevice(blob) {
+  const D = await ensureDevice();
+  const size = D.cfg.image_size || 224;
+  const canvas = await photoCanvas(blob, size);
+  if (plantRatio(canvas) < D.cfg.min_plant_ratio) throw new RejectErr(REJECT_MESSAGES.no_leaf);
+  const x = tf.tidy(() => tf.browser.fromPixels(canvas).toFloat().expandDims(0)); // 0-255, like the server
+  try {
+    const g = D.gate.predict(x);
+    const tomatoProb = (await g.data())[0]; g.dispose();
+    if (tomatoProb < D.cfg.tomato_min_prob) throw new RejectErr(REJECT_MESSAGES.not_tomato);
+    const out = D.disease.predict(x);
+    const probs = Array.from(await out.data()); out.dispose();
+    const order = probs.map((p, i) => [p, i]).sort((a, b) => b[0] - a[0]);
+    if (order[0][0] < D.cfg.min_disease_confidence) throw new RejectErr(REJECT_MESSAGES.unclear);
+    const pct = p => Math.round(p * 10000) / 100;
+    return {
+      prediction: D.labels[order[0][1]],
+      confidence: pct(order[0][0]),
+      top3: order.slice(0, 3).map(([p, i]) => ({ class_name: D.labels[i], confidence: pct(p) })),
+      source: 'device'
+    };
+  } finally { x.dispose(); }
+}
+async function analyzeOnDeviceOrQueue(blob) {
+  try { return await analyzeOnDevice(blob); }
+  catch (e) {
+    if (e instanceof RejectErr) throw e;
+    console.warn('Offline diagnosis unavailable:', e);
+    throw new NetErr('No signal, and offline diagnosis is not ready on this phone yet.');
+  }
+}
+
 async function tryAnalyze(rec) {
   try {
-    const data = await analyzeBlob(rec.image);
+    let data;
+    if (navigator.onLine) {
+      // Online: the server is used (it also has the latest FPA list).
+      try { data = await analyzeBlob(rec.image); }
+      catch (e) { if (!(e instanceof NetErr)) throw e; data = await analyzeOnDeviceOrQueue(rec.image); }
+    } else {
+      data = await analyzeOnDeviceOrQueue(rec.image);
+    }
     rec.status = 'done'; rec.result = data; rec.lastError = '';
     await dbPut(rec);
     return 'done';
   } catch (e) {
     if (e instanceof NetErr) { await dbPut(rec); return 'offline'; }
+    if (e instanceof RejectErr) {
+      // Rejected photos are removed from the phone instead of waiting in the queue.
+      rec.lastError = e.message;
+      await dbDelete(rec.id);
+      return 'rejected';
+    }
     rec.lastError = e.message;
     await dbPut(rec);
     return 'error';
@@ -417,15 +630,21 @@ async function handleFile(file) {
     toast('Please choose a photo (JPG, PNG or WEBP).', true); return;
   }
   state.busy = true;
+  clearRejected();
   overlay(true, 'Preparing photo…');
   try {
     const blob = await compress(file);
     const rec = { id: uid(), createdAt: Date.now(), status: 'pending', image: blob, result: null, lastError: '' };
     await dbPut(rec);
     let outcome = 'offline';
-    if (navigator.onLine) { overlay(true, 'Analyzing leaf…'); outcome = await tryAnalyze(rec); }
+    overlay(true, navigator.onLine ? 'Analyzing leaf…' : 'Analyzing leaf on your phone…');
+    outcome = await tryAnalyze(rec);
     await loadScans();
     if (outcome === 'done') go('result', { id: rec.id });
+    else if (outcome === 'rejected') {
+      state.rejected = { msg: rec.lastError, url: URL.createObjectURL(blob) };
+      go('home');
+    }
     else if (outcome === 'offline') { toast('Saved on your phone. It will be analyzed when you are back online.'); go('history'); }
     else { toast(rec.lastError + ' Your photo is saved.', true); go('history'); }
   } catch (e) {
@@ -440,19 +659,27 @@ async function syncQueue(manual = false) {
   if (state.syncing) return;
   const pending = scans.filter(s => s.status === 'pending').sort((a, b) => a.createdAt - b.createdAt);
   if (!pending.length) { if (manual) toast('Nothing is waiting.'); return; }
-  if (!navigator.onLine) { if (manual) toast('Still offline. Try again when you have signal.', true); return; }
+  if (!navigator.onLine && !(await deviceReady())) { if (manual) toast('Still offline, and offline diagnosis is not ready yet. Try again when you have signal.', true); return; }
   state.syncing = true; render();
-  let done = 0, problem = '';
+  let done = 0, rejected = 0, problem = '';
   for (const rec of pending) {
     const r = await tryAnalyze(rec);
     if (r === 'done') done++;
+    else if (r === 'rejected') rejected++;
     else { problem = r === 'error' ? rec.lastError : 'offline'; break; }
   }
   state.syncing = false;
   await loadScans(); render();
-  if (done) toast(done === 1 ? '1 leaf analyzed.' : done + ' leaves analyzed.');
+  if (done || rejected) {
+    const parts = [];
+    if (done) parts.push(done === 1 ? '1 leaf analyzed.' : done + ' leaves analyzed.');
+    if (rejected) parts.push(rejected === 1
+      ? '1 photo was not a clear tomato leaf and was removed.'
+      : rejected + ' photos were not clear tomato leaves and were removed.');
+    toast(parts.join(' '), rejected > 0 && !done);
+  }
   if (problem && problem !== 'offline') toast(problem, true);
-  else if (problem === 'offline' && manual) toast('Could not reach the server.', true);
+  else if (problem === 'offline' && manual) toast('Could not reach the server, and offline diagnosis is not ready yet.', true);
 }
 async function deleteScan(id) {
   if (!confirm('Delete this scan?')) return;
@@ -479,8 +706,13 @@ function toast(msg, isErr) {
   clearTimeout(toast.timer);
   toast.timer = setTimeout(() => { t.className = 'toast'; }, 4800);
 }
+function clearRejected() {
+  if (state.rejected && state.rejected.url) URL.revokeObjectURL(state.rejected.url);
+  state.rejected = null;
+}
 function overlay(show, msg) { $('overlay').hidden = !show; if (msg) $('overlayMsg').textContent = msg; }
 function go(view, params = {}) {
+  if (view !== 'home') clearRejected();
   state.view = view;
   state.id = params.id || null;
   if (['home', 'history', 'settings'].includes(view)) state.from = view;
@@ -518,6 +750,20 @@ function renderHome() {
   $('view-home').innerHTML = `
     <div class="topbar"><div class="brand">${LOGO}<div><b>TomatoDoc</b><small>AI tomato disease detection</small></div></div><span class="pill status-slot"></span></div>
     <div class="welcome"><div><h1 class="hello">Welcome!</h1><p>Let us keep your tomato plants healthy.</p></div>${PLANT}</div>
+    ${state.rejected ? `<div class="card" role="alert" style="border-color:var(--low-bg)">
+      <div class="dhead"><img class="thumb" src="${state.rejected.url}" alt="The photo you just took"><div><h3 style="margin:0">Photo not checked</h3><p class="small" style="margin-top:.25rem">This photo was not saved.</p></div></div>
+      <div class="notice low">${esc(state.rejected.msg)}</div>
+      <p class="small" style="margin-top:0">Tips: use one tomato leaf, fill most of the frame, and take the photo in daylight.</p>
+      <div class="center"><button class="link" data-action="dismiss-reject">Dismiss</button></div></div>` : ''}
+    ${state.modelUpdate ? (() => {
+      const u = state.modelUpdate, added = newDiseases(installedModel, u);
+      return `<div class="card mint" role="status"><h3>${svg('download', 20)} New update available</h3>
+        <p>Version ${esc(u.model_version)}${u.released ? ' (' + esc(dateText(u.released)) + ')' : ''} of the TomatoDoc disease detector is ready.</p>
+        ${added.length ? `<p style="margin-top:.4rem"><b>New:</b> can now detect ${esc(added.join(', '))}.</p>` : ''}
+        ${u.notes ? `<p class="small">${esc(u.notes)}</p>` : ''}
+        <button class="btn btn-solid" style="margin-top:.7rem" data-action="apply-update">Update now</button>
+        <p class="small" style="margin-top:0">Download it while you have signal so it also works offline.</p></div>`;
+    })() : ''}
     <button class="scan-btn" data-action="scan"><span class="scan-ic">${svg('camera', 34)}</span><span><span class="scan-title">Scan a leaf</span><span class="scan-sub">Take a photo to check for disease</span></span></button>
     <button class="btn btn-outline" data-action="gallery">${svg('gallery', 22)} Upload from gallery</button>
     ${problem ? `<div class="notice low">The analysis service has a problem${state.msg ? ': ' + esc(state.msg) : '.'} Your photos will be saved and analyzed later.</div>` : ''}
@@ -541,7 +787,10 @@ function renderResult() {
     return;
   }
   const r = rec.result, i = info(r.prediction), conf = Number(r.confidence) || 0, lv = level(conf), L = LEVEL[lv];
-  const status = i.healthy ? `<span class="status ok">${svg('check', 16)} Healthy leaf</span>` : `<span class="status bad">${svg('warn', 16)} Disease detected</span>`;
+  // Never display 100%: no AI result is certain.
+  const shown = Math.min(99, Math.round(conf));
+  const status = (i.healthy ? `<span class="status ok">${svg('check', 16)} Healthy leaf</span>` : `<span class="status bad">${svg('warn', 16)} Disease detected</span>`)
+    + (r.source === 'device' ? ` <span class="pill ok" style="margin-left:.4rem">${svg('wifiOff', 16)} Checked offline on this phone</span>` : '');
   const on = Math.max(0, Math.min(10, Math.round(conf / 10)));
   const meter = Array.from({ length: 10 }, (_, n) => `<i class="${n < on ? 'on' : ''}"></i>`).join('');
   const others = (r.top3 || []).filter(p => p.class_name !== r.prediction && Number(p.confidence) >= 3).slice(0, 2);
@@ -549,16 +798,30 @@ function renderResult() {
   const notice = lv === 'low' ? '<div class="notice low">The app is not sure about this photo. Retake it in daylight with one leaf filling the frame, or scan a second leaf.</div>'
     : lv === 'medium' ? '<div class="notice mid">Medium confidence. Scan another leaf to confirm before you act.</div>' : '';
   const steps = i.actions.slice(0, 3).map((t, n) => `<li><span class="n">${n + 1}</span><span class="t">${esc(t)}</span></li>`).join('');
+  const disclaimer = i.healthy
+    ? `<div class="notice mid"><b>This is an AI estimate, not a final diagnosis.</b> The app can miss early signs of disease. Keep checking your plants every week, and scan any leaf that starts to look different.</div>`
+    : `<div class="notice mid"><b>This result may not be accurate.</b> TomatoDoc is an AI estimate, not a final diagnosis, and it can be wrong, especially for photos taken in the field, in poor light, or with other plants in the background. Before you spray or remove plants:
+        <ul class="dots" style="margin-top:.5rem">
+          <li><span>Check that your leaf matches the signs below</span></li>
+          <li><span>Scan 2 or 3 other leaves from the same plant</span></li>
+          <li><span>Confirm with your local agriculturist</span></li>
+        </ul></div>`;
+  const signs = (!i.healthy && i.symptoms && i.symptoms.length)
+    ? `<div class="card"><h3>Does your leaf show these signs?</h3><ul class="dots">${i.symptoms.map(t => `<li><span>${esc(t)}</span></li>`).join('')}</ul>
+        <p class="small">If your leaf looks different, the result is probably wrong. Retake the photo or ask an agriculturist.</p></div>`
+    : '';
   const d = new Date(rec.createdAt);
   v.innerHTML = head + photo + `
     ${status}
     <h2 class="dname">${esc(i.name)}</h2>
     <p class="lead">${esc(i.summary)}</p>
-    <div class="card"><div class="row"><b>How sure the app is</b><span class="chip ${L.cls}">${L.label}, ${conf.toFixed(0)}%</span></div>
-      <div class="meter" role="img" aria-label="${conf.toFixed(0)} percent confidence">${meter}</div>
-      <p class="small">${alt}AI prediction based on your tomato leaf image.</p></div>
+    <div class="card"><div class="row"><b>How sure the app is</b><span class="chip ${L.cls}">${L.label}, ${shown}%</span></div>
+      <div class="meter" role="img" aria-label="${shown} percent confidence">${meter}</div>
+      <p class="small">${alt}AI estimate based on your photo. A high number does not guarantee the result is correct.</p></div>
     ${notice}
-    <div class="card mint"><h3>${i.healthy ? 'Keep it healthy' : 'Do this first'}</h3><ol class="steps">${steps}</ol></div>
+    ${disclaimer}
+    ${signs}
+    <div class="card mint"><h3>${i.healthy ? 'Keep it healthy' : 'If the signs match, do this first'}</h3><ol class="steps">${steps}</ol></div>
     <div class="pills"><div class="pill-info">${svg('calendar', 20)} ${esc(d.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' }))}</div><div class="pill-info">${svg('clock', 20)} ${esc(d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }))}</div></div>
     <button class="btn btn-solid" data-action="details">View ${i.healthy ? 'care tips' : 'disease details'}</button>
     <button class="btn btn-outline" data-action="scan">Scan another leaf</button>
@@ -567,6 +830,92 @@ function renderResult() {
 function listCard(title, icon, items, cls = '') {
   if (!items || !items.length) return '';
   return `<div class="card ${cls}"><h3>${title}</h3><ul class="dots">${items.map(t => `<li><span>${esc(t)}</span></li>`).join('')}</ul></div>`;
+}
+const dateText = iso => { const d = new Date(iso); return isNaN(d) ? String(iso || '') : d.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' }); };
+function sourcesLine() {
+  const a = ADVISORY;
+  const src = a && Array.isArray(a.sources) && a.sources.length ? a.sources.join('; ') : 'DA / university extension guides';
+  const rev = a && a.last_reviewed ? ` Advice last reviewed ${esc(dateText(a.last_reviewed))}${a.reviewed_by ? ' by ' + esc(a.reviewed_by) : ''}.` : '';
+  return `Sources: ${esc(src)}.${rev}`;
+}
+// One product line. Some rows of the FPA file put the company name in the
+// product column and leave the product blank; those are shown honestly.
+const COMPANY_WORDS = /\b(INC|CORP|CORPORATION|CO|COMPANY|TRADING|ENTERPRISES?|PHILS?|PHILIPPINES|INTERNATIONAL|AGRO-?INDUSTRIAL|SOLUTIONS|MARKETING)\b\.?/i;
+const USE_WORDS = /(CIDE|ACARICIDE|MITICIDE|BACTERICIDE|NEMATICIDE|GROWTH REGULATOR|RIPENER)/i;
+// Same matching rules as backend/fpa_sync.py, used to split a product's label
+// into "registered for this disease" and "also labeled for".
+const FPA_MATCH = {
+  early_blight: [/\bEARLY\b[^,;]*\bBLIGHT/i, /ALTERNARIA/i],
+  late_blight: [/\bLATE\b[^,;]*\bBLIGHT/i, /PHYTOPHTHORA/i],
+  bacterial_spot: [/BACTERIAL\s*(LEAF\s*)?SPOT/i, /XANTHOMONAS/i],
+  leaf_mold: [/LEAF\s*MOU?LD/i, /FULVIA/i, /CLADOSPORIUM/i, /PASSALORA/i],
+  septoria: [/SEPTORIA/i],
+  target_spot: [/TARGET\s*SPOT/i, /CORYNESPORA/i],
+  spider_mites: [/\bMITES?\b/i, /TETRANYCHUS/i, /ACARI/i],
+  curl: [/WHITE\s*FL(Y|IES)/i, /BEMISIA/i]
+};
+function fpaItem(p, key) {
+  let product = String(p.product || '').trim();
+  let company = String(p.company || '').trim();
+  const looksLikeCompany = product && (product === company || (!p.active_ingredient && COMPANY_WORDS.test(product)));
+  if (looksLikeCompany) { if (!company || company === product) company = product; product = ''; }
+  const name = product ? `<b>${esc(product)}</b>` : '<b>Product name not given in the FPA list</b>';
+  const use = p.use && USE_WORDS.test(String(p.use)) ? ' (' + esc(String(p.use).toLowerCase()) + ')' : '';
+  const lines = [];
+  if (p.active_ingredient) lines.push('Active ingredient: ' + esc(p.active_ingredient) + use);
+  else if (use) lines.push('Type:' + use.replace(/[()]/g, ' '));
+  if (p.pests) {
+    const parts = String(p.pests).split(/[,;]/).map(s => s.trim()).filter(Boolean);
+    const rules = FPA_MATCH[key] || [];
+    const forThis = parts.filter(t => rules.some(r => r.test(t)));
+    const others = parts.filter(t => !forThis.includes(t));
+    if (forThis.length) {
+      lines.push('<b>Registered for: ' + esc(forThis.join(', ').toLowerCase()) + '</b>');
+      if (others.length) lines.push('Also labeled for: ' + esc(others.join(', ').toLowerCase()));
+    } else {
+      lines.push('Labeled for: ' + esc(parts.join(', ').toLowerCase()));
+    }
+  }
+  if (company) lines.push('Company: ' + esc(company));
+  if (p.expiry && dateText(p.expiry)) lines.push('Registered until: ' + esc(dateText(p.expiry)));
+  return `<li><span>${name}<br><small>${lines.join('<br>')}</small></span></li>`;
+}
+function fpaCard(key) {
+  if (!key || key === 'healthy') return '';
+  if (key === 'mosaic') {
+    return `<div class="card"><h3>Pesticides</h3><p>No pesticide can cure tomato mosaic virus. Remove infected plants and clean hands and tools.</p></div>`;
+  }
+  const fpa = ADVISORY && ADVISORY.fpa;
+  if (!fpa || !fpa.products_by_disease) {
+    return `<div class="card"><h3>Registered products</h3><p class="small" style="margin-top:0">The latest FPA list of registered products is not available yet. Ask your local agriculturist which products are approved for tomato.</p></div>`;
+  }
+  const items = fpa.products_by_disease[key] || [];
+  const asOf = fpa.list_as_of ? dateText(fpa.list_as_of) : 'the latest list';
+  const checked = fpa.fetched_at ? dateText(fpa.fetched_at) : '';
+  const dname = (DISEASES[key] && DISEASES[key].name) || 'this problem';
+  const title = key === 'curl'
+    ? 'FPA-registered products against whiteflies (which spread this virus)'
+    : `FPA-registered products for ${esc(dname.toLowerCase())} on tomato`;
+  const note = `<p class="small">From the Fertilizer and Pesticide Authority list as of ${esc(asOf)}${checked ? ', checked ' + esc(checked) : ''}. A registered product is not a recommendation for your farm. Read and follow the label, wear protective clothing, and ask your agriculturist first.</p>`;
+  if (!items.length) {
+    return `<div class="card"><h3>${title}</h3><p>No product registered for this problem on tomato was found in the FPA list as of ${esc(asOf)}. Ask your local agriculturist.</p>${note}</div>`;
+  }
+  // Group by active ingredient: farmers and agriculturists choose an active
+  // ingredient first, and many companies sell the same one under different
+  // brand names. Groups are sorted by how many products contain them.
+  const groups = new Map();
+  for (const p of items) {
+    const ai = String(p.active_ingredient || '').trim().toUpperCase() || 'ACTIVE INGREDIENT NOT STATED';
+    if (!groups.has(ai)) groups.set(ai, []);
+    groups.get(ai).push(p);
+  }
+  const sorted = [...groups.entries()].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
+  const groupHtml = sorted.map(([ai, list]) => `
+    <details class="about"><summary>${esc(ai.charAt(0) + ai.slice(1).toLowerCase())} · ${list.length} ${list.length === 1 ? 'product' : 'products'}</summary>
+      <ul class="dots">${list.map(p => fpaItem(p, key)).join('')}</ul></details>`).join('');
+  return `<div class="card"><h3>${title}</h3>
+    <p class="small" style="margin-top:0">${items.length} registered ${items.length === 1 ? 'product' : 'products'}, grouped by active ingredient. Tap an ingredient to see the brand names.</p>
+    ${groupHtml}${note}</div>`;
 }
 function renderDetails() {
   const v = $('view-details');
@@ -582,7 +931,8 @@ function renderDetails() {
     ${listCard('Causes', '', i.causes)}
     ${treat ? `<div class="card mint"><h3>${i.healthy ? 'Keep it healthy' : 'Treatment'}</h3><ol class="steps">${treat}</ol></div>` : ''}
     ${listCard('Prevent it next time', '', i.prevent)}
-    <p class="small">Sources: [add DA/BPI or university extension references here]. This guide supports your decisions. For serious outbreaks, confirm with a local agriculturist.</p>
+    ${fpaCard(keyOf(rec.result.prediction))}
+    <p class="small">${sourcesLine()} This guide supports your decisions. For serious outbreaks, confirm with a local agriculturist.</p>
     <button class="btn btn-solid" data-go="home">Back to home</button>`;
 }
 function renderHistory() {
@@ -615,7 +965,8 @@ function renderSettings() {
     <h2 class="set-h">Text size</h2>
     <div class="seg" role="group" aria-label="Text size">${sz('normal', 'Normal')}${sz('large', 'Large')}${sz('larger', 'Larger')}</div>
     <h2 class="set-h">Offline and signal</h2>
-    <div class="card"><div class="setting"><div><b>Analyze saved leaves automatically</b><small>Starts when your phone is back online</small></div><button class="switch" role="switch" aria-checked="${settings.autoSync}" aria-label="Analyze saved leaves automatically" data-action="autosync"><span></span></button></div></div>
+    <div class="card"><div class="setting"><div><b>Analyze saved leaves automatically</b><small>Starts when your phone is back online</small></div><button class="switch" role="switch" aria-checked="${settings.autoSync}" aria-label="Analyze saved leaves automatically" data-action="autosync"><span></span></button></div>
+      <div class="setting"><div><b>Offline diagnosis</b><small id="offlineStatus">Checking…</small></div><button class="btn btn-outline" style="width:auto;margin:0;min-height:2.75rem" data-action="prep-offline">Prepare</button></div></div>
     <h2 class="set-h">Install on your phone</h2>
     <div class="card">${installCard}</div>
     <h2 class="set-h">Your data</h2>
@@ -626,11 +977,29 @@ function renderSettings() {
     <h2 class="set-h">About TomatoDoc</h2>
     <div class="card" style="padding-top:.2rem;padding-bottom:.2rem">
       <details class="about"><summary>About</summary><p>TomatoDoc helps tomato growers take a first look at leaf health using a MobileNetV2-based image model.</p></details>
-      <details class="about"><summary>How it works</summary><p>Take a clear photo of one leaf. The app sends it to the TomatoDoc server, which returns the most likely condition and how sure it is. With no signal, the photo is saved on your phone and analyzed later.</p></details>
+      <details class="about"><summary>How it works</summary><p>Take a clear photo of one leaf. With signal, the app sends it to the TomatoDoc server, which returns the most likely condition and how sure it is. With no signal, the same AI models run on your phone, so you still get a result. Advice and the FPA product list shown offline are from the last time the app was online.</p></details>
       <details class="about"><summary>Privacy</summary><p>Photos are sent only to the TomatoDoc server for analysis. Your scan history is stored on this device only.</p></details>
       <details class="about"><summary>Help and support</summary><p>Results are guidance, not a final diagnosis. For serious or fast-spreading problems, ask a local agriculturist.</p></details>
     </div>
-    <p class="version">TomatoDoc version 1.0</p>`;
+    <p class="version">TomatoDoc version 1.1</p>`;
+  updateOfflineStatus();
+}
+async function updateOfflineStatus() {
+  const el = $('offlineStatus');
+  if (!el) return;
+  const ready = await deviceReady();
+  const ver = installedModel ? ` Detector version ${installedModel.model_version}.` : '';
+  const upd = state.modelUpdate ? ` A new version (${state.modelUpdate.model_version}) is available on the Home screen.` : '';
+  el.textContent = (ready
+    ? 'Ready. Leaves can be checked on this phone without signal.'
+    : 'Not ready yet. Open the app once with signal, or tap Prepare.') + ver + upd;
+}
+async function prepareOffline() {
+  if (!navigator.onLine) { toast('Connect to the internet once to prepare offline diagnosis.', true); return; }
+  overlay(true, 'Downloading offline diagnosis…');
+  try { await ensureDevice(); toast('Offline diagnosis is ready.'); }
+  catch (e) { toast('Could not prepare offline diagnosis: ' + e.message, true); }
+  finally { overlay(false); updateOfflineStatus(); }
 }
 const VIEWS = { home: renderHome, result: renderResult, details: renderDetails, history: renderHistory, settings: renderSettings };
 function renderNav() {
@@ -669,6 +1038,9 @@ document.addEventListener('click', e => {
       if (settings.autoSync) syncQueue();
       break;
     case 'install': installApp(); break;
+    case 'dismiss-reject': clearRejected(); render(); break;
+    case 'prep-offline': prepareOffline(); break;
+    case 'apply-update': applyModelUpdate(); break;
     case 'delete': deleteScan(state.id); break;
     case 'clear-history':
       if (confirm('Delete all analyzed scans from this phone?')) {
@@ -685,20 +1057,23 @@ document.addEventListener('click', e => {
 ['camInput', 'galInput'].forEach(id => {
   $(id).addEventListener('change', e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; handleFile(f); });
 });
-window.addEventListener('online', () => { state.online = true; renderStatus(); checkHealth(); if (settings.autoSync) syncQueue(); if (state.view === 'history' || state.view === 'home') render(); });
+window.addEventListener('online', () => { state.online = true; renderStatus(); checkHealth(); loadAdvisory(); checkModelUpdate(); if (settings.autoSync) syncQueue(); if (state.view === 'history' || state.view === 'home') render(); });
 window.addEventListener('offline', () => { state.online = false; render(); });
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { checkHealth(); if (settings.autoSync) syncQueue(); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { checkHealth(); checkModelUpdate(); if (settings.autoSync) syncQueue(); } });
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; if (state.view === 'settings') render(); });
 window.addEventListener('appinstalled', () => { installPrompt = null; toast('TomatoDoc was installed.'); if (state.view === 'settings') render(); });
 
 /* ---------- Start ---------- */
 (async function init() {
   applyTextSize();
+  applyAdvisory(store.get('td_advisory', null));   // last saved copy, works offline
   renderNav();
   history.replaceState({ view: 'home', id: null, from: 'home' }, '');
   try { await loadScans(); } catch { toast('Saving photos is not available in this browser mode.', true); }
   render();
   checkHealth();
+  loadAdvisory();
+  checkModelUpdate();
   if (settings.autoSync) syncQueue();
 })();
 

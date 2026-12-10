@@ -1,4 +1,3 @@
-
 from pathlib import Path
 import json
 import os
@@ -7,6 +6,11 @@ import numpy as np
 from flask import Flask, jsonify, request, send_from_directory
 from PIL import Image, UnidentifiedImageError
 from tensorflow import keras
+
+import threading
+
+import leaf_gate
+import fpa_sync
 
 # ------------------------------------------------------------
 # Paths
@@ -17,16 +21,38 @@ FRONTEND_DIR = ROOT / "frontend"
 
 MODEL_PATH = Path(os.environ.get(
     "TOMATODOC_MODEL",
-    str(AI_DIR / "models" / "tomatodoc_mobilenetv2_tuned_v4_best.keras")
+    str(AI_DIR / "models" / "tomatodoc_mobilenetv2_v5_field_best.keras")
 ))
 
 LABELS_PATH = Path(os.environ.get(
     "TOMATODOC_LABELS",
-    str(AI_DIR / "models" / "mobilenetv2_tuned_v4_class_names.json")
+    str(AI_DIR / "models" / "mobilenetv2_v5_field_class_names.json")
 ))
 
 IMAGE_SIZE = (224, 224)
 MAX_IMAGE_BYTES = 12 * 1024 * 1024
+
+# Below this disease-model confidence the photo is treated as unclear.
+MIN_DISEASE_CONFIDENCE = 0.50
+
+REJECT_MESSAGES = {
+    "no_leaf": (
+        "No leaf was found in this photo. Take a close photo of one "
+        "tomato leaf so it fills most of the frame."
+    ),
+    "not_tomato": (
+        "This does not look like a tomato leaf. TomatoDoc can only check "
+        "tomato leaves."
+    ),
+    "animal": (
+        "This photo does not look like a tomato leaf. "
+        "Please scan a tomato leaf."
+    ),
+    "unclear": (
+        "TomatoDoc could not identify this leaf clearly. Retake the photo "
+        "in good light with one leaf filling the frame."
+    ),
+}
 
 app = Flask(
     __name__,
@@ -85,6 +111,59 @@ def load_assets():
 
 
 # ------------------------------------------------------------
+# Full analysis: leaf gate, then disease model
+# (shared by the API and by test_leaf_gate.py)
+# ------------------------------------------------------------
+def analyze(image):
+    """Analyze a 224x224 RGB PIL image.
+
+    Returns (result, rejection_reason). rejection_reason is None when the
+    photo was accepted; otherwise it is "no_leaf", "animal", or "unclear".
+    """
+    gate = leaf_gate.check_leaf(image)
+    if not gate["ok"]:
+        return {"gate": gate}, gate["reason"]
+
+    model, labels = load_assets()
+
+    # V4 includes MobileNetV2 preprocessing inside the model.
+    # Pass RGB pixels in the 0-255 range; do not preprocess again.
+    array = np.asarray(image, dtype=np.float32)
+    array = np.expand_dims(array, axis=0)
+
+    predictions = np.asarray(
+        model.predict(array, verbose=0)
+    )[0].astype(float)
+
+    if not np.all(np.isfinite(predictions)):
+        raise ValueError("The model returned invalid prediction values.")
+
+    if len(predictions) != len(labels):
+        raise ValueError("The prediction and label counts do not match.")
+
+    best_indices = np.argsort(predictions)[::-1][:3]
+    best = int(best_indices[0])
+
+    result = {
+        "prediction": labels[best],
+        "confidence": round(float(predictions[best]) * 100, 2),
+        "top3": [
+            {
+                "class_name": labels[int(i)],
+                "confidence": round(float(predictions[int(i)]) * 100, 2),
+            }
+            for i in best_indices
+        ],
+        "gate": gate,
+    }
+
+    if predictions[best] < MIN_DISEASE_CONFIDENCE:
+        return result, "unclear"
+
+    return result, None
+
+
+# ------------------------------------------------------------
 # Frontend
 # ------------------------------------------------------------
 @app.get("/")
@@ -104,7 +183,8 @@ def health():
             "status": "ready",
             "model": MODEL_PATH.name,
             "classes": len(labels),
-            "image_size": list(IMAGE_SIZE)
+            "image_size": list(IMAGE_SIZE),
+            "leaf_check": leaf_gate.gate_mode()
         })
 
     except Exception:
@@ -134,7 +214,8 @@ def predict():
 
     try:
         image = Image.open(uploaded.stream).convert("RGB")
-        image = image.resize(IMAGE_SIZE)
+        # Bilinear resizing matches how Keras resized the training images.
+        image = image.resize(IMAGE_SIZE, Image.BILINEAR)
 
     except (UnidentifiedImageError, OSError, ValueError):
         return jsonify({
@@ -142,47 +223,71 @@ def predict():
         }), 400
 
     try:
-        model, labels = load_assets()
+        result, rejection = analyze(image)
 
-        # V4 includes MobileNetV2 preprocessing inside the model.
-        # Pass RGB pixels in the 0-255 range; do not preprocess again.
-        array = np.asarray(image, dtype=np.float32)
-        array = np.expand_dims(array, axis=0)
+        if rejection is not None:
+            # 422 = the photo was received but cannot be diagnosed.
+            return jsonify({
+                "error": REJECT_MESSAGES[rejection],
+                "rejected": True,
+                "reason": rejection,
+            }), 422
 
-        predictions = np.asarray(
-            model.predict(array, verbose=0)
-        )[0].astype(float)
-
-        if not np.all(np.isfinite(predictions)):
-            raise ValueError("The model returned invalid prediction values.")
-
-        if len(predictions) != len(labels):
-            raise ValueError("The prediction and label counts do not match.")
-
-        best_indices = np.argsort(predictions)[::-1][:3]
-        best = int(best_indices[0])
-
-        return jsonify({
-            "prediction": labels[best],
-            "confidence": round(
-                float(predictions[best]) * 100, 2
-            ),
-            "top3": [
-                {
-                    "class_name": labels[int(i)],
-                    "confidence": round(
-                        float(predictions[int(i)]) * 100, 2
-                    )
-                }
-                for i in best_indices
-            ]
-        })
+        result.pop("gate", None)
+        return jsonify(result)
 
     except Exception:
         app.logger.exception("Prediction failed")
         return jsonify({
             "error": "Prediction failed. Please try again."
         }), 500
+
+
+# ------------------------------------------------------------
+# Advisory content (editable file) + FPA product list (auto-updated)
+# ------------------------------------------------------------
+ADVISORY_PATH = Path(__file__).resolve().parent / "data" / "advisory.json"
+_fpa_lock = threading.Lock()
+_fpa_status = {"last_error": None, "running": False}
+
+
+def _refresh_fpa():
+    """Background job: download the newest FPA list. Never crashes the app."""
+    try:
+        fpa_sync.sync()
+        _fpa_status["last_error"] = None
+        app.logger.info("FPA product list updated.")
+    except Exception as error:
+        _fpa_status["last_error"] = str(error)
+        app.logger.warning("FPA sync failed, keeping previous data: %s", error)
+    finally:
+        _fpa_status["running"] = False
+
+
+def refresh_fpa_if_stale():
+    with _fpa_lock:
+        if _fpa_status["running"]:
+            return
+        if not fpa_sync.is_stale(fpa_sync.load_cached()):
+            return
+        _fpa_status["running"] = True
+    threading.Thread(target=_refresh_fpa, daemon=True).start()
+
+
+@app.get("/api/advisory")
+def advisory():
+    refresh_fpa_if_stale()   # starts a background update when older than 7 days
+
+    try:
+        content = json.loads(ADVISORY_PATH.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        app.logger.exception("Could not read advisory.json")
+        return jsonify({"error": "Advisory content is not available."}), 503
+
+    content["fpa"] = fpa_sync.load_cached()   # None until the first sync works
+    content["fpa_updating"] = _fpa_status["running"]
+    content["fpa_last_error"] = _fpa_status["last_error"]
+    return jsonify(content)
 
 
 # ------------------------------------------------------------
@@ -196,5 +301,6 @@ def too_large(_error):
 
 
 if __name__ == "__main__":
+    refresh_fpa_if_stale()   # check FPA once at startup (in the background)
     # Local development only. Use a production WSGI server when deployed.
     app.run(host="127.0.0.1", port=5000, debug=False)

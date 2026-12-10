@@ -1,0 +1,25 @@
+{
+  "model_version": "1.1",
+  "released": "2026-12-10",
+  "notes": "Test update: same detector, used to check the update notice.",
+  "labels": [
+    "Tomato___Bacterial_spot",
+    "Tomato___Early_blight",
+    "Tomato___Late_blight",
+    "Tomato___Leaf_Mold",
+    "Tomato___Septoria_leaf_spot",
+    "Tomato___Spider_mites Two-spotted_spider_mite",
+    "Tomato___Target_Spot",
+    "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+    "Tomato___Tomato_mosaic_virus",
+    "Tomato___healthy"
+  ],
+  "disease_path": "/models/1.1/disease/",
+  "gate_path": "/models/1.1/gate/",
+  "image_size": 224,
+  "min_plant_ratio": 0.08,
+  "tomato_min_prob": 0.9,
+  "min_disease_confidence": 0.5,
+  "disease_model_file": "tomatodoc_mobilenetv2_v5_field_best.keras",
+  "gate_model_file": "tomatodoc_leaf_gate_best.keras"
+}

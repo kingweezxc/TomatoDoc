@@ -1,0 +1,272 @@
+{
+  "version": "2026-12-10",
+  "last_reviewed": null,
+  "reviewed_by": null,
+  "sources": [
+    "DA-BPI Tomato Production Guide",
+    "DA-ATI tomato production guides",
+    "DOST-PCAARRD ICM-Tomato program",
+    "World Vegetable Center (AVRDC) tomato disease fact sheets",
+    "University extension guides (UC IPM, UF/IFAS, Cornell, U. Minnesota)"
+  ],
+  "note": "Draft aligned with the references below (December 2026). It has NOT yet been reviewed by an agriculturist: fill in reviewed_by and last_reviewed after expert review, then raise the version. Edit this file to update advice; no code changes are needed. Pesticide product names come from the FPA list automatically.",
+  "references": [
+    "[1] Bureau of Plant Industry - Los Banos National Crop Research and Development Center. Production Guide: Tomato. DA-BPI. https://library.buplant.da.gov.ph/./images/1641946052PRODUCTIONGUIDE-TOMATO.pdf",
+    "[2] Agricultural Training Institute - CAR. Tomato Production Guide (leaflet), 2022. https://ati2.da.gov.ph/ati-car/content/sites/default/files/2022-12/tomato_production_guide_leaflet.pdf",
+    "[3] DOST-PCAARRD. Development of Integrated Crop Management (ICM-Tomato) for increasing the productivity of fresh and processing tomato. https://pcaarrd.dost.gov.ph/index.php/quick-information-dispatch-qid-articles/pcaarrd-funded-program-to-increase-productivity-of-fresh-and-processing-tomato ; https://pcaarrd.dost.gov.ph/index.php/quick-information-dispatch-qid-articles/experimental-sites-to-increase-tomato-productivity-in-the-ilocos-region-monitored",
+    "[4] FAO Inter-Country Programme for IPM in Vegetables in South and Southeast Asia. Tomato Ecological Guide, 2000. https://www.fao.org/3/ca8291en/ca8291en.pdf",
+    "[5] AVRDC - The World Vegetable Center. Tomato Diseases: Late Blight. https://webarchive.library.unt.edu/web/20121014044112/http://www.avrdc.org/pdf/tomato/late_blight.pdf",
+    "[6] World Vegetable Center. Tomato Diseases: Target Spot. https://worldveg.tind.io/record/39590/files/f0164.pdf",
+    "[7] World Vegetable Center. Tomato Diseases: Tomato Mosaic Virus (ToMV). https://worldveg.tind.io/record/39552/files/f0138.pdf",
+    "[8] UC IPM Pest Management Guidelines: Tomato - Early Blight. https://ipm.ucanr.edu/agriculture/tomato/early-blight/",
+    "[9] UC IPM Pest Management Guidelines: Tomato - Bacterial Spot. https://ipm.ucanr.edu/agriculture/tomato/bacterial-spot/",
+    "[10] UC IPM Pest Management Guidelines: Tomato - Late Blight. https://ipm.ucanr.edu/agriculture/tomato/late-blight/",
+    "[11] UC IPM Pest Management Guidelines: Tomato - Tobacco Mosaic. https://ipm.ucanr.edu/PMG/r783102711.html",
+    "[12] University of Minnesota Extension. Tomato leaf mold. https://extension.umn.edu/disease-management/tomato-leaf-mold",
+    "[13] University of Minnesota Extension. Tomato viruses. https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-viruses",
+    "[14] Cornell Cooperative Extension (T. A. Zitter). Septoria Leaf Spot of Tomato. https://ecommons.cornell.edu/server/api/core/bitstreams/67f98fe7-b9ac-43f2-8614-1d7ba0a45b91/content",
+    "[15] UMass Extension. Tomato leaf blights. https://www.umass.edu/agriculture-food-environment/vegetable/fact-sheets/tomato-leaf-blights",
+    "[16] UF/IFAS Extension. Target Spot of Tomato in Florida (PP351). https://edis.ifas.ufl.edu/pdffiles/PP/PP35100.pdf",
+    "[17] UF/IFAS. Management of Whiteflies, TYLCV and Insecticide Resistance. https://ipm.ifas.ufl.edu/pdfs/Whitefly_Mgmt.pdf ; Smith & De Marchi, Managing Bemisia tabaci MEAM1 and TYLCV in Florida Tomato (IN1430). https://ask.ifas.ufl.edu/publication/IN1430/about",
+    "[18] University of Delaware Cooperative Extension. Two-spotted Spider Mite. https://udel.edu/academics/colleges/canr/cooperative-extension/fact-sheets/two-spotted-spider-mites ; University of Kentucky Entfact-310. https://entomology.entomology.prod-web.ca.uky.edu/files/ef310.pdf ; University of Illinois Extension. https://extension.illinois.edu/gardening/twospotted-spider-mite",
+    "[19] Ohio State University. Tomato Mosaic: Facts in Depth. https://u.osu.edu/vegetablediseasefacts/?p=1381"
+  ],
+  "diseases": {
+    "healthy": {
+      "healthy": true,
+      "name": "Healthy leaf",
+      "summary": "The model did not find signs of disease in this photo.",
+      "actions": [
+        "Water at the base of the plant, not over the leaves",
+        "Check both sides of the leaves every week for spots, curling, whiteflies or mites",
+        "Remove old or yellow lower leaves and weeds around the plants to keep air moving"
+      ],
+      "refs": [1, 2, 4]
+    },
+    "bacterial_spot": {
+      "name": "Bacterial spot",
+      "summary": "Bacteria (Xanthomonas) cause small dark spots on leaves and rough, scabby spots on fruit. It spreads with seed, seedlings and splashing water.",
+      "symptoms": [
+        "Small water-soaked spots on older leaves that turn dark brown or black and slightly raised",
+        "Spots may join into larger dead patches at the leaf edges, and leaves may drop",
+        "Sunken spots on young fruit that later turn brown and scabby"
+      ],
+      "causes": [
+        "Infected seed or seedlings",
+        "Rain or overhead watering splashing bacteria onto leaves",
+        "Bacteria surviving in crop debris, volunteer tomatoes and weeds such as nightshade"
+      ],
+      "actions": [
+        "Remove badly affected leaves and bag them",
+        "Avoid working among plants while they are wet",
+        "Copper sprays give only partial protection and work best when started at the first signs. Ask your agriculturist which product to use"
+      ],
+      "prevent": [
+        "Use clean seed and disease-free seedlings: this is the best way to avoid it",
+        "Avoid overhead or sprinkler watering",
+        "Rotate with a crop that is not a tomato relative, and remove debris and nightshade weeds"
+      ],
+      "refs": [9]
+    },
+    "early_blight": {
+      "name": "Early blight",
+      "summary": "A fungus (Alternaria solani) causes brown spots with target-like rings, starting on the older, lower leaves. It is one of the common tomato diseases in the Philippines.",
+      "symptoms": [
+        "Dark brown, leathery spots with rings like a target, on older leaves first",
+        "Yellowing around the spots and dropping of lower leaves",
+        "Dark, sunken, dry spots on stems and on fruit near the stem end"
+      ],
+      "causes": [
+        "Alternaria solani fungus, which needs wet leaves to infect",
+        "Rain and humid weather; hot, dry weather slows it down",
+        "Spores carried by wind and splashing water from infected debris, volunteer plants and nightshade weeds"
+      ],
+      "actions": [
+        "Remove infected lower leaves",
+        "Improve air circulation between plants",
+        "If spots keep spreading in wet weather, ask your agriculturist about a fungicide labeled for tomato"
+      ],
+      "prevent": [
+        "Rotate crops so infected debris has time to break down",
+        "Remove volunteer tomato and potato plants and nightshade weeds",
+        "Do not save seed from late, diseased fruit. Use seed from healthy first-harvest fruit, or hot-water-treated seed"
+      ],
+      "refs": [3, 4, 8]
+    },
+    "late_blight": {
+      "name": "Late blight",
+      "summary": "A water mold (Phytophthora infestans) that spreads fast in cool, wet weather and can destroy plants within days. In the Philippines it is mostly a problem in cool highland areas and during long rainy periods.",
+      "symptoms": [
+        "Pale to brown, irregular, water-soaked patches on leaves that grow quickly",
+        "White fuzzy growth at the edge of patches, under the leaf, in damp weather",
+        "Olive-brown, rough patches on fruit, often starting at the stem end"
+      ],
+      "causes": [
+        "Cool, wet weather with leaves staying wet for many hours",
+        "Spores carried by wind and rain from infected plants",
+        "Infected seedlings, volunteer tomato or potato plants and nightshade weeds nearby"
+      ],
+      "actions": [
+        "Act quickly: remove and bag affected leaves or plants, do not compost them",
+        "Keep leaves dry and improve airflow",
+        "Contact your local agriculturist promptly, because protective sprays work best when started early"
+      ],
+      "prevent": [
+        "Plant resistant varieties where late blight occurs regularly",
+        "Check seedlings before planting, and remove volunteer tomato, potato and nightshade plants",
+        "Avoid overhead watering and destroy tomato and potato debris after harvest"
+      ],
+      "refs": [3, 4, 5, 10]
+    },
+    "leaf_mold": {
+      "name": "Leaf mold",
+      "summary": "A fungus (Passalora fulva) that grows when humidity stays very high (above about 85%), most often in greenhouses or crowded, poorly ventilated plantings.",
+      "symptoms": [
+        "Pale green to yellow spots without clear edges on the upper side of older leaves",
+        "Olive-green to brown velvety mold on the underside, below the spots",
+        "Leaves turn yellow, wither and drop"
+      ],
+      "causes": [
+        "Very high humidity and poor air movement",
+        "Spores spread by wind, splashing water, tools and workers",
+        "The fungus can survive on seed and plant debris"
+      ],
+      "actions": [
+        "Improve ventilation and plant spacing; prune crowded lower leaves",
+        "Remove and bag affected leaves",
+        "Ask your agriculturist about fungicide options if it keeps spreading"
+      ],
+      "prevent": [
+        "Water at the base, in the morning, so the canopy dries quickly",
+        "Avoid crowded planting and keep greenhouses or net houses well ventilated",
+        "Clean tools and remove plant debris after harvest"
+      ],
+      "refs": [12]
+    },
+    "septoria": {
+      "name": "Septoria leaf spot",
+      "summary": "A fungus (Septoria lycopersici) that causes many small spots on the lower leaves and spreads upward. It can cause heavy leaf loss in wet weather.",
+      "symptoms": [
+        "Many small round spots with gray or tan centers and dark brown edges",
+        "Tiny black dots (fungal fruiting bodies) in the center of the spots; no target-like rings",
+        "Lower leaves turn yellow and drop"
+      ],
+      "causes": [
+        "Spores spread by splashing rain or watering, insects, workers and tools",
+        "Long periods of wet, humid weather",
+        "The fungus survives on infected debris and on related weeds such as nightshade"
+      ],
+      "actions": [
+        "Remove affected lower leaves",
+        "Mulch the soil to stop spores splashing up, and keep leaves as dry as practical",
+        "Avoid working among wet plants; ask your agriculturist about a fungicide labeled for tomato"
+      ],
+      "prevent": [
+        "Rotate crops and clear plant debris after harvest",
+        "Avoid overhead watering",
+        "Remove nightshade and other related weeds around the field"
+      ],
+      "refs": [14, 15]
+    },
+    "spider_mites": {
+      "name": "Spider mites",
+      "summary": "Tiny two-spotted spider mites suck sap from leaves. They multiply very fast in hot, dry weather and on stressed plants.",
+      "symptoms": [
+        "Tiny pale or yellow speckles on the upper side of leaves",
+        "Fine webbing under leaves or between stems in heavy infestations",
+        "Leaves turn bronze or yellow, dry out and may curl"
+      ],
+      "causes": [
+        "Hot, dry weather",
+        "Water-stressed plants",
+        "Mites moving in from weeds at the field edges"
+      ],
+      "actions": [
+        "Confirm by shaking a leaf over white paper and looking for tiny moving dots, or check the underside with a hand lens",
+        "Spray leaves with water and remove heavily infested leaves",
+        "Ask your agriculturist before spraying: some insecticides kill the natural enemies that keep mites down"
+      ],
+      "prevent": [
+        "Keep plants well watered during hot, dry periods",
+        "Control weeds around the field, but avoid cutting them during a hot spell, which pushes mites into the crop",
+        "Check plants weekly in hot, dry weather"
+      ],
+      "refs": [18]
+    },
+    "target_spot": {
+      "name": "Target spot",
+      "summary": "A fungus (Corynespora cassiicola) common in the tropics. It causes brown spots with rings on leaves, stems and fruit when leaves stay wet for long periods.",
+      "symptoms": [
+        "Small spots that grow into brown lesions with light centers and dark rings, sometimes with a yellow halo",
+        "Spots may join; leaves yellow and drop",
+        "Small pits on green fruit that become large sunken areas"
+      ],
+      "causes": [
+        "Warm weather (about 20 to 28 C) with leaves wet for 16 hours or more",
+        "A dense canopy that stays wet",
+        "Spores from infected plant debris"
+      ],
+      "actions": [
+        "Remove affected leaves",
+        "Prune and space plants so leaves dry faster",
+        "It looks like early blight and bacterial spot, so confirm with your agriculturist before choosing a fungicide"
+      ],
+      "prevent": [
+        "Avoid overhead watering",
+        "Rotate crops for an adequate period",
+        "Remove and destroy plant debris after harvest"
+      ],
+      "refs": [6, 16]
+    },
+    "mosaic": {
+      "name": "Tomato mosaic virus",
+      "summary": "A very stable virus that causes mottled light and dark green leaves. It spreads on hands, tools, seed and tobacco products, not by insects, and cannot be cured.",
+      "symptoms": [
+        "Mottled light and dark green patches on leaves",
+        "Curled, distorted or fern-like leaves",
+        "Stunted plants, poor yield and uneven fruit ripening"
+      ],
+      "causes": [
+        "Spread by hands, tools and clothing during pruning, tying and harvesting",
+        "Infected seed and plant debris; the virus can survive in dry debris for years",
+        "Tobacco products handled near plants"
+      ],
+      "actions": [
+        "Remove and bag infected plants, do not compost them. A laboratory test is needed to confirm a virus",
+        "Wash hands with soap and disinfect tools after touching suspect plants (dipping hands in milk also helps inactivate the virus)",
+        "Do not smoke or handle tobacco while working with plants. Confirm with a local agriculturist"
+      ],
+      "prevent": [
+        "Use certified or treated seed and varieties resistant to tomato mosaic virus (the DA-BPI guide lists local varieties with this resistance)",
+        "Wash hands and tools between plants",
+        "Remove plant debris after harvest and rotate crops"
+      ],
+      "refs": [1, 4, 7, 11, 13, 19]
+    },
+    "curl": {
+      "name": "Tomato yellow leaf curl virus",
+      "summary": "A virus spread by whiteflies. It is one of the most destructive tomato diseases in the Philippines. Infected plants cannot be cured.",
+      "symptoms": [
+        "Leaves cup upward and turn yellow at the edges",
+        "Smaller leaves and stunted, bushy plants",
+        "Flowers drop, so the plant sets little fruit"
+      ],
+      "causes": [
+        "Whiteflies (Bemisia tabaci) carry the virus from plant to plant",
+        "Infected seedlings",
+        "Weeds and old tomato fields that host whiteflies and the virus"
+      ],
+      "actions": [
+        "Remove and bag infected plants early",
+        "Check the underside of young leaves for whiteflies",
+        "Similar symptoms can come from nutrient problems, so confirm with your agriculturist and ask about whitefly control"
+      ],
+      "prevent": [
+        "Plant healthy seedlings raised under insect-proof net, and resistant or tolerant varieties",
+        "Protect young plants from whiteflies, since early infection causes the biggest loss",
+        "Destroy old tomato plants right after harvest and control weeds around the field"
+      ],
+      "refs": [3, 17]
+    }
+  }
+}
