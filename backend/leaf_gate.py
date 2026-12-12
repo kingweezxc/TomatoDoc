@@ -28,7 +28,7 @@ ANIMAL_MIN_PROB = 0.30   # fallback only
 GATE_MODEL_PATH = Path(os.environ.get(
     "TOMATODOC_GATE_MODEL",
     str(Path(__file__).resolve().parents[1]
-        / "ai" / "models" / "tomatodoc_leaf_gate_best.keras"),
+        / "ai" / "models" / "tomatodoc_leaf_gate_best.tflite"),
 ))
 
 # ImageNet classes 0-397 are animals; arachnids (69-79) and insects
