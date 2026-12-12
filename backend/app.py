@@ -21,7 +21,7 @@ FRONTEND_DIR = ROOT / "frontend"
 
 MODEL_PATH = Path(os.environ.get(
     "TOMATODOC_MODEL",
-    str(AI_DIR / "models" / "tomatodoc_mobilenetv2_v5_field_best.keras")
+    str(AI_DIR / "models" / "tomatodoc_mobilenetv2_v5_field_best.tflite")
 ))
 
 LABELS_PATH = Path(os.environ.get(
